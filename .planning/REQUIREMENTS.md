@@ -203,31 +203,105 @@
 
 ## Traceability
 
-*Populated during roadmap creation.*
-
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUDIT-01 through AUDIT-06 | Phase 1 | Pending |
-| INFRA-01 through INFRA-06 | Phase 2 | Pending |
-| LAYER-01 through LAYER-05 | Phase 3 | Pending |
-| SCHEMA-01 through SCHEMA-06 | Phase 3 | Pending |
-| PIPELINE-01 through PIPELINE-07 | Phase 4 | Pending |
-| LAMBDA-01 through LAMBDA-14 | Phase 5 | Pending |
-| DATAMIG-01 through DATAMIG-07 | Phase 6 | Pending |
-| CAL-01 through CAL-07 | Phase 7 | Pending |
-| PROF-01 through PROF-05 | Phase 7 | Pending |
-| WEAR-01 through WEAR-03 | Phase 8 | Pending |
-| PAY-01 through PAY-05 | Phase 8 | Pending |
-| NOTIF-01 through NOTIF-03 | Phase 5 | Pending |
-| MOBILE-01 through MOBILE-08 | Phase 9 | Pending |
-| SEC-01 through SEC-08 | Phase 10 | Pending |
+| AUDIT-01 | Phase 1 | Pending |
+| AUDIT-02 | Phase 1 | Pending |
+| AUDIT-03 | Phase 1 | Pending |
+| AUDIT-04 | Phase 1 | Pending |
+| AUDIT-05 | Phase 1 | Pending |
+| AUDIT-06 | Phase 1 | Pending |
+| INFRA-01 | Phase 2 | Pending |
+| INFRA-02 | Phase 2 | Pending |
+| INFRA-03 | Phase 2 | Pending |
+| INFRA-04 | Phase 2 | Pending |
+| INFRA-05 | Phase 2 | Pending |
+| INFRA-06 | Phase 2 | Pending |
 | BRAND-01 | Phase 2 | Pending |
+| LAYER-01 | Phase 3 | Pending |
+| LAYER-02 | Phase 3 | Pending |
+| LAYER-03 | Phase 3 | Pending |
+| LAYER-04 | Phase 3 | Pending |
+| LAYER-05 | Phase 3 | Pending |
+| SCHEMA-01 | Phase 3 | Pending |
+| SCHEMA-02 | Phase 3 | Pending |
+| SCHEMA-03 | Phase 3 | Pending |
+| SCHEMA-04 | Phase 3 | Pending |
+| SCHEMA-05 | Phase 3 | Pending |
+| SCHEMA-06 | Phase 3 | Pending |
+| PIPELINE-01 | Phase 4 | Pending |
+| PIPELINE-02 | Phase 4 | Pending |
+| PIPELINE-03 | Phase 4 | Pending |
+| PIPELINE-04 | Phase 4 | Pending |
+| PIPELINE-05 | Phase 4 | Pending |
+| PIPELINE-06 | Phase 4 | Pending |
+| PIPELINE-07 | Phase 4 | Pending |
+| NOTIF-01 | Phase 4 | Pending |
+| NOTIF-02 | Phase 4 | Pending |
+| NOTIF-03 | Phase 4 | Pending |
+| LAMBDA-01 | Phase 5 | Pending |
+| LAMBDA-02 | Phase 5 | Pending |
+| LAMBDA-03 | Phase 5 | Pending |
+| LAMBDA-04 | Phase 5 | Pending |
+| LAMBDA-05 | Phase 5 | Pending |
+| LAMBDA-06 | Phase 5 | Pending |
+| LAMBDA-07 | Phase 5 | Pending |
+| LAMBDA-08 | Phase 5 | Pending |
+| LAMBDA-09 | Phase 5 | Pending |
+| LAMBDA-10 | Phase 5 | Pending |
+| LAMBDA-11 | Phase 5 | Pending |
+| LAMBDA-12 | Phase 5 | Pending |
+| LAMBDA-13 | Phase 5 | Pending |
+| LAMBDA-14 | Phase 5 | Pending |
+| DATAMIG-01 | Phase 6 | Pending |
+| DATAMIG-02 | Phase 6 | Pending |
+| DATAMIG-03 | Phase 6 | Pending |
+| DATAMIG-04 | Phase 6 | Pending |
+| DATAMIG-05 | Phase 6 | Pending |
+| DATAMIG-06 | Phase 6 | Pending |
+| DATAMIG-07 | Phase 6 | Pending |
+| CAL-01 | Phase 7 | Pending |
+| CAL-02 | Phase 7 | Pending |
+| CAL-03 | Phase 7 | Pending |
+| CAL-04 | Phase 7 | Pending |
+| CAL-05 | Phase 7 | Pending |
+| CAL-06 | Phase 7 | Pending |
+| CAL-07 | Phase 7 | Pending |
+| PROF-01 | Phase 7 | Pending |
+| PROF-02 | Phase 7 | Pending |
+| PROF-03 | Phase 7 | Pending |
+| PROF-04 | Phase 7 | Pending |
+| PROF-05 | Phase 7 | Pending |
+| WEAR-01 | Phase 8 | Pending |
+| WEAR-02 | Phase 8 | Pending |
+| WEAR-03 | Phase 8 | Pending |
+| PAY-01 | Phase 8 | Pending |
+| PAY-02 | Phase 8 | Pending |
+| PAY-03 | Phase 8 | Pending |
+| PAY-04 | Phase 8 | Pending |
+| PAY-05 | Phase 8 | Pending |
+| MOBILE-01 | Phase 9 | Pending |
+| MOBILE-02 | Phase 9 | Pending |
+| MOBILE-03 | Phase 9 | Pending |
+| MOBILE-04 | Phase 9 | Pending |
+| MOBILE-05 | Phase 9 | Pending |
+| MOBILE-06 | Phase 9 | Pending |
+| MOBILE-07 | Phase 9 | Pending |
+| MOBILE-08 | Phase 9 | Pending |
+| SEC-01 | Phase 10 | Pending |
+| SEC-02 | Phase 10 | Pending |
+| SEC-03 | Phase 10 | Pending |
+| SEC-04 | Phase 10 | Pending |
+| SEC-05 | Phase 10 | Pending |
+| SEC-06 | Phase 10 | Pending |
+| SEC-07 | Phase 10 | Pending |
+| SEC-08 | Phase 10 | Pending |
 
 **Coverage:**
-- v1 requirements: 76 total
-- Mapped to phases: 76
+- v1 requirements: 91 total (6 AUDIT + 6 INFRA + 1 BRAND + 5 LAYER + 6 SCHEMA + 7 PIPELINE + 3 NOTIF + 14 LAMBDA + 7 DATAMIG + 7 CAL + 5 PROF + 3 WEAR + 5 PAY + 8 MOBILE + 8 SEC)
+- Mapped to phases: 91
 - Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-03-25*
-*Last updated: 2026-03-25 after initial definition*
+*Last updated: 2026-03-25 — traceability populated after roadmap creation*
