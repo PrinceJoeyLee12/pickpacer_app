@@ -36,7 +36,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. Every model in `schema.graphql` is classified RETAIN/REMOVE/FLAG with downstream relation impact documented
   5. A web vs mobile conflict matrix exists covering OAuth redirects, push notifications, deep links, routing, camera, and keyboard/safe area
   6. Every in-scope Lambda has a quality assessment with identified issues, proposed improvements, and logic change risk rating
-**Plans**: TBD
+**Plans**: 3 plans
+Plans:
+- [ ] 01-01-PLAN.md — Lambda layer package audit (AUDIT-01) + per-Lambda quality assessment (AUDIT-06)
+- [ ] 01-02-PLAN.md — Custom services inventory (AUDIT-02) + SQS/SNS inventory (AUDIT-03)
+- [ ] 01-03-PLAN.md — Schema model classification (AUDIT-04) + web vs mobile conflict matrix (AUDIT-05)
 **Rollback**: No code exists yet — abandon any draft documents and restart
 
 ### Phase 2: Amplify Gen 2 Scaffold + Infrastructure
@@ -169,7 +173,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Pre-Planning Audits | 0/TBD | Not started | - |
+| 1. Pre-Planning Audits | 0/3 | Planning complete | - |
 | 2. Amplify Gen 2 Scaffold + Infrastructure | 0/TBD | Not started | - |
 | 3. Lambda Layer + Data Schema | 0/TBD | Not started | - |
 | 4. Training Plan Pipeline (Gating) | 0/TBD | Not started | - |
