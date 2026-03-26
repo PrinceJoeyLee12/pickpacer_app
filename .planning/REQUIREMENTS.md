@@ -12,8 +12,8 @@
 - [x] **AUDIT-01**: Lambda layer package audit table produced — every package in `paxersamplify4generalLambdaLayer/lib/nodejs/package.json` assessed for Node 20 compatibility, deprecation status, and replacement where needed
 - [x] **AUDIT-02**: Custom services audit produced — every item under `/amplify/backend/` documented (VTL resolvers, CloudFormation stacks, AppSync pipeline functions, EventBridge rules, Cognito triggers) with purpose, in/out-of-scope status, and Gen 2 equivalent approach
 - [x] **AUDIT-03**: SQS/SNS inventory produced — every queue and topic documented with name, purpose, producers, consumers, DLQ config, retention
-- [ ] **AUDIT-04**: Schema model status table produced — every model in `schema.graphql` classified as RETAIN/REMOVE/FLAG with relation impact documented
-- [ ] **AUDIT-05**: Web vs mobile Capacitor conflict matrix produced — OAuth redirects, push notification registration, deep links, file storage, routing, camera, keyboard/safe area
+- [x] **AUDIT-04**: Schema model status table produced — every model in `schema.graphql` classified as RETAIN/REMOVE/FLAG with relation impact documented
+- [x] **AUDIT-05**: Web vs mobile Capacitor conflict matrix produced — OAuth redirects, push notification registration, deep links, file storage, routing, camera, keyboard/safe area
 - [x] **AUDIT-06**: Per-Lambda quality assessment produced — every in-scope Lambda assessed for identified issues, proposed improvements, and logic change risk
 
 ### Infrastructure
@@ -208,8 +208,8 @@
 | AUDIT-01 | Phase 1 | Complete |
 | AUDIT-02 | Phase 1 | Complete |
 | AUDIT-03 | Phase 1 | Complete |
-| AUDIT-04 | Phase 1 | Pending |
-| AUDIT-05 | Phase 1 | Pending |
+| AUDIT-04 | Phase 1 | Complete |
+| AUDIT-05 | Phase 1 | Complete |
 | AUDIT-06 | Phase 1 | Complete |
 | INFRA-01 | Phase 2 | Pending |
 | INFRA-02 | Phase 2 | Pending |
