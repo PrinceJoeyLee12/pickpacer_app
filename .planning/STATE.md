@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Ready to execute
-stopped_at: Completed 01-pre-planning-audits/01-01-PLAN.md (AUDIT-01 + AUDIT-06)
-last_updated: "2026-03-26T02:48:21.068Z"
+status: Phase complete — ready for verification
+stopped_at: Completed 01-04-PLAN.md (Frontend Pages, Redux State, Shared-Code & Package Audit)
+last_updated: "2026-03-26T02:55:31.847Z"
 progress:
   total_phases: 10
   completed_phases: 0
   total_plans: 4
-  completed_plans: 2
+  completed_plans: 3
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-03-25)
 ## Current Position
 
 Phase: 01 (pre-planning-audits) — EXECUTING
-Plan: 3 of 4
+Plan: 4 of 4
 
 ## Performance Metrics
 
@@ -48,6 +48,8 @@ Plan: 3 of 4
 *Updated after each plan completion*
 | Phase 01 P02 | 3 | 2 tasks | 2 files |
 | Phase 01-pre-planning-audits P01 | 4 | 2 tasks | 2 files |
+| Phase 01 P03 | 4 | 2 tasks | 2 files |
+| Phase 01 P04 | 9 | 4 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -68,6 +70,12 @@ Recent decisions affecting current work:
 - [Phase 01-pre-planning-audits]: odoo-await flagged for developer confirmation — actively used in emailProcessorFunction invoicingSending.js, cannot drop without explicit confirmation
 - [Phase 01-pre-planning-audits]: 15 of 16 in-scope Lambdas have aws-sdk v2 import — universal first migration step for every Lambda
 - [Phase 01-pre-planning-audits]: S3Trigger4e8e3618 doubly blocked: sdk v2 import AND sharp must be rebuilt for Node 20 before it can be tested
+- [Phase 01]: 60 @model types confirmed in schema.graphql — CONTEXT.md estimate of 30 referred to runner-scope types only; full schema contains 60
+- [Phase 01]: Payout @model listed in both REMOVE and FLAG tables — references Event/Organization (REMOVE scope) but may handle subscription payouts; developer must confirm before Phase 3
+- [Phase 01]: SignInWithRedirect added as 8th web/mobile conflict area in AUDIT-05 — not in original 7 REQUIREMENTS.md areas but gates MOBILE-06 and is a blocking Capacitor auth issue
+- [Phase 01]: Preserve classic Redux for v1 — redux-actions/handleActions/reselect pattern frozen per logic-freeze; RTK migration is v2
+- [Phase 01]: @pickpacer/shared TypeScript workspace package replaces babel-sync — esbuild bundles into Lambda ZIPs; no manual sync step
+- [Phase 01]: Babel-sync stale layer confirmed as formatting-only drift — all exports and values identical between source and compiled trainingPlan.js
 
 ### Pending Todos
 
@@ -81,6 +89,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-26T02:48:21.060Z
-Stopped at: Completed 01-pre-planning-audits/01-01-PLAN.md (AUDIT-01 + AUDIT-06)
+Last session: 2026-03-26T02:55:31.832Z
+Stopped at: Completed 01-04-PLAN.md (Frontend Pages, Redux State, Shared-Code & Package Audit)
 Resume file: None

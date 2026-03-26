@@ -45,7 +45,7 @@ Plans:
 - [x] 01-01-PLAN.md — Lambda layer package audit (AUDIT-01) + per-Lambda quality assessment (AUDIT-06)
 - [x] 01-02-PLAN.md — Custom services inventory (AUDIT-02) + SQS/SNS inventory (AUDIT-03)
 - [ ] 01-03-PLAN.md — Schema model classification (AUDIT-04) + web vs mobile conflict matrix (AUDIT-05)
-- [ ] 01-04-PLAN.md — Frontend pages, Redux state, shared-code & package audit (AUDIT-07 through AUDIT-10)
+- [x] 01-04-PLAN.md — Frontend pages, Redux state, shared-code & package audit (AUDIT-07 through AUDIT-10)
 **Rollback**: No code exists yet — abandon any draft documents and restart
 
 ### Phase 2: Amplify Gen 2 Scaffold + Infrastructure
@@ -178,7 +178,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Pre-Planning Audits | 2/4 | In Progress|  |
+| 1. Pre-Planning Audits | 3/4 | In Progress|  |
 | 2. Amplify Gen 2 Scaffold + Infrastructure | 0/TBD | Not started | - |
 | 3. Lambda Layer + Data Schema | 0/TBD | Not started | - |
 | 4. Training Plan Pipeline (Gating) | 0/TBD | Not started | - |
