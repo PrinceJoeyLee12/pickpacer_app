@@ -17,13 +17,15 @@ Initialize the `pickpacer_app` repo with a running Amplify Gen 2 sandbox and pro
 
 ### Frontend Scaffold
 - **D-01:** Minimal skeleton only — `npm create vite` (react-ts), install `aws-amplify` v6, add `Amplify.configure()` with `amplify_outputs.json`, single placeholder route rendering "Pickpacer" text. This confirms the sandbox connects to the frontend without bloating Phase 2 scope.
-- **D-02:** No Minimal UI template copy in Phase 2. No Redux store setup. No folder structure. Phase 7 handles all of that when calendar and profile pages are built.
+- **D-02:** No Minimal UI template copy in Phase 2. No Redux store setup. No folder structure. Phase 7 handles all of that when calendar and profile pages are built. **Redux Toolkit (modern `@reduxjs/toolkit` with `createSlice`/`createAsyncThunk`) confirmed for Phase 7 — use RTK, not legacy `redux` + `react-redux` patterns.**
 
 ### Cognito User Pool
 - **D-03:** New pool mirrors source pool policy: minimum 8 characters, **no character class requirements** (no upper/lower/number/symbol enforcement). This avoids breaking the migration window — existing users are unaffected, new registrations match current expectations.
 - **D-04:** Strong password policy (SCHEMA-04/SEC-07) is **deferred to Phase 10** (Security Hardening). Not applied in Phase 2.
 - **D-05:** MFA stays OFF (matches source pool). Unauthenticated identities allowed on Identity Pool (matches source).
 - **D-06:** User pool groups preserved: Admin, Organizers, Users (same as source).
+- **D-17:** **Google OAuth added as an additional identity provider** (NOT replacing email/password). Both sign-in methods coexist: existing users keep email/password credentials, new users can choose Google or email. `defineAuth` must include `externalProviders: { google: { clientId: secret(), clientSecret: secret() }, callbackUrls: [...], logoutUrls: [...] }`. Google Client ID and Secret go to AWS Secrets Manager — never hardcoded. Hosted UI must support both providers.
+- **D-18:** Google OAuth app must be created in Google Cloud Console before Phase 2 executes — requires OAuth 2.0 Client ID + Secret, authorized redirect URIs pointing to Cognito Hosted UI domain. Document the exact redirect URI format (`https://{cognito-domain}/oauth2/idpresponse`) for the executor.
 
 ### CDK Stack Organization
 - **D-07:** Single CDK custom stack (`PickpacerInfraStack`) in `backend.ts` containing all infrastructure: 8 SQS queues + 8 DLQs, SNS topics, S3 buckets, and EventBridge rule. Simpler deploy/destroy lifecycle; ARN cross-references within the same stack. No cross-stack reference complexity for a solo developer at this scale.
@@ -108,8 +110,8 @@ Initialize the `pickpacer_app` repo with a running Amplify Gen 2 sandbox and pro
 ## Deferred Ideas
 
 ### New capabilities (not in v1 scope)
-- **Google authentication (social login)** — User asked about adding Google as an OAuth identity provider in Cognito. This is a new capability not present in the source app and not in v1 requirements. Note for v2 milestone.
-- **Data provisioning for Google auth** — Seed data / test accounts for Google-authenticated users. Tied to the Google auth feature above. If dev environment seed data is needed (not Google-specific), that belongs in Phase 6 Data Migration.
+- ~~**Google authentication (social login)**~~ — **Pulled into Phase 2 as D-17/D-18.** Google + Email/Password dual-provider Cognito setup is now in scope for Phase 2.
+- **Data provisioning for Google auth** — Seed data / test accounts for Google-authenticated users. If dev environment seed data is needed, that belongs in Phase 6 Data Migration.
 
 ### Strong Cognito password policy
 - **Strong password policy (upper/lower/number/symbol)** — Deferred to Phase 10 Security Hardening per D-04. SCHEMA-04 and SEC-07 are the tracking requirements.

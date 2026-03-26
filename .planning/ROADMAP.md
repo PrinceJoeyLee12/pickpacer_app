@@ -51,13 +51,14 @@ Plans:
 ### Phase 2: Amplify Gen 2 Scaffold + Infrastructure
 **Goal**: A running Amplify Gen 2 sandbox exists in the new `pickpacer` repo with all AWS infrastructure provisioned — every downstream Lambda, frontend, and data migration phase can reference real AWS resource names
 **Depends on**: Phase 1
-**Requirements**: INFRA-01, INFRA-02, INFRA-03, INFRA-04, INFRA-05, INFRA-06, BRAND-01
+**Requirements**: AUTH-01, INFRA-01, INFRA-02, INFRA-03, INFRA-04, INFRA-05, INFRA-06, BRAND-01
 **Success Criteria** (what must be TRUE):
   1. `ampx sandbox` runs without errors and `amplify_outputs.json` is committed in the repo
   2. Dev and prod environments are configured on separate branches (`develop` → dev, `main` → prod) in `ap-southeast-1`
   3. All six SQS queues with DLQs and the SNS notifications topic are visible and named correctly in the AWS console
   4. All four S3 buckets exist with no public access and CORS configured — no object is accessible via direct URL
   5. All `paxers` references are absent from the new repo — Lambda names, bucket names, queue names, env vars, and UI labels all use `pickpacer`
+  6. Cognito User Pool supports both Google OAuth and email/password sign-in — Google Client ID and Secret are stored in AWS Secrets Manager, Hosted UI enabled
 **Plans**: TBD
 **Rollback**: Delete the new repo and all CDK-created AWS resources; source app is untouched
 **UI hint**: yes

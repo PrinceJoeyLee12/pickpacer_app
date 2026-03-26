@@ -16,6 +16,10 @@
 - [x] **AUDIT-05**: Web vs mobile Capacitor conflict matrix produced — OAuth redirects, push notification registration, deep links, file storage, routing, camera, keyboard/safe area
 - [x] **AUDIT-06**: Per-Lambda quality assessment produced — every in-scope Lambda assessed for identified issues, proposed improvements, and logic change risk
 
+### Auth
+
+- [ ] **AUTH-01**: Cognito User Pool configured with **both** Google OAuth and email/password as identity providers — Google added as a social IDP via `externalProviders` in `defineAuth`, Google Client ID and Secret stored in AWS Secrets Manager, Hosted UI enabled and supports both providers, Cognito redirect URIs registered in Google Cloud Console
+
 ### Infrastructure
 
 - [ ] **INFRA-01**: Amplify Gen 2 project initialized with `amplify/backend.ts` TypeScript CDK entry point and `amplify_outputs.json` generated
@@ -211,6 +215,7 @@
 | AUDIT-04 | Phase 1 | Complete |
 | AUDIT-05 | Phase 1 | Complete |
 | AUDIT-06 | Phase 1 | Complete |
+| AUTH-01 | Phase 2 | Pending |
 | INFRA-01 | Phase 2 | Pending |
 | INFRA-02 | Phase 2 | Pending |
 | INFRA-03 | Phase 2 | Pending |
@@ -298,8 +303,8 @@
 | SEC-08 | Phase 10 | Pending |
 
 **Coverage:**
-- v1 requirements: 91 total (6 AUDIT + 6 INFRA + 1 BRAND + 5 LAYER + 6 SCHEMA + 7 PIPELINE + 3 NOTIF + 14 LAMBDA + 7 DATAMIG + 7 CAL + 5 PROF + 3 WEAR + 5 PAY + 8 MOBILE + 8 SEC)
-- Mapped to phases: 91
+- v1 requirements: 92 total (6 AUDIT + 1 AUTH + 6 INFRA + 1 BRAND + 5 LAYER + 6 SCHEMA + 7 PIPELINE + 3 NOTIF + 14 LAMBDA + 7 DATAMIG + 7 CAL + 5 PROF + 3 WEAR + 5 PAY + 8 MOBILE + 8 SEC)
+- Mapped to phases: 92
 - Unmapped: 0 ✓
 
 ---
