@@ -32,9 +32,9 @@
 ### Lambda Layer
 
 - [ ] **LAYER-01**: New layer `pickpacer-generalLayer-{env}` created using all packages from `paxersamplify4generalLambdaLayer/lib/nodejs/package.json` as the baseline — no package removed without explicit justification
-- [ ] **LAYER-02**: All packages verified or upgraded for Node 20 compatibility — `sharp` rebuilt with correct Node 20 + Linux x64 target (removing old `--target=10.15.0` flag), `node-fetch` v2 confirmed compatible or minimal shim added
+- [ ] **LAYER-02**: All packages verified or upgraded for Node 24 compatibility — `sharp` upgraded to ^0.33.x and rebuilt with correct Node 24 + Linux x64 target (removing old `--target=10.15.0` flag), `node-fetch` v2 confirmed compatible or minimal shim added
 - [ ] **LAYER-03**: Shared helper modules added to layer: centralized S3 helper (`upload()`, `getPresignedUrl()`, `delete()`), DynamoDB wrapper (`get()`, `put()`, `query()`, `batchWrite()`), structured error factory, secrets cache helper
-- [ ] **LAYER-04**: Layer `engines` field updated to `"node": "20.x"` and install script corrected for Node 20 Lambda target
+- [ ] **LAYER-04**: Layer `engines` field updated to `"node": "24.x"` and install script corrected for Node 24 Lambda target
 - [ ] **LAYER-05**: Layer helpers tested independently before any Lambda depends on them
 
 ### Data Schema & Auth
@@ -123,7 +123,7 @@
 
 ### Mobile (Capacitor)
 
-- [ ] **MOBILE-01**: Capacitor 7 integrated into Vite + React TS project — iOS and Android targets configured
+- [ ] **MOBILE-01**: Capacitor 8 integrated into Vite + React TS project — iOS (SPM, iOS 16+ target) and Android targets configured
 - [ ] **MOBILE-02**: React Router migrated from `BrowserRouter` + `useHistory` (v5) to `HashRouter` or `MemoryRouter` compatible with Capacitor WebView
 - [ ] **MOBILE-03**: Safe area insets handled — status bar, notch, bottom home indicator, keyboard avoid
 - [ ] **MOBILE-04**: Capacitor push notifications configured — plan completion notification delivered on device

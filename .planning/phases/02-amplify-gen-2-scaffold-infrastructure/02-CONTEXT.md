@@ -74,7 +74,7 @@ Initialize the `pickpacer_app` repo with a running Amplify Gen 2 sandbox and pro
 - `/home/lenovo/paxers_amplify_4/amplify/backend/auth/userPoolGroups/cli-inputs.json` — User pool groups (Admin, Organizers, Users)
 
 ### Technology Stack
-- `CLAUDE.md` (project root) — Technology Stack section: Amplify Gen 2 versions, Capacitor 7, React 19, Vite versions, AWS SDK v3 patterns
+- `CLAUDE.md` (project root) — Technology Stack section: Amplify Gen 2 versions, Capacitor 8, React 19, Vite versions, AWS SDK v3 patterns, Node 24 Lambda runtime
 
 </canonical_refs>
 

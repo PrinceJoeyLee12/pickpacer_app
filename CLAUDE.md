@@ -3,7 +3,7 @@
 
 **Pickpacer**
 
-Pickpacer is an AI-powered training plan generator for runners. It migrates the existing `paxers_amplify_4` production app into a new repository with Amplify Gen 2, Node 20 Lambdas, a Capacitor mobile build, and a refreshed UI — preserving all business logic exactly. The app generates personalized weekly and season training plans via Amazon Bedrock, displays them on a custom calendar, and syncs with wearables (Garmin, COROS, Strava).
+Pickpacer is an AI-powered training plan generator for runners. It migrates the existing `paxers_amplify_4` production app into a new repository with Amplify Gen 2, Node 24 Lambdas, a Capacitor mobile build, and a refreshed UI — preserving all business logic exactly. The app generates personalized weekly and season training plans via Amazon Bedrock, displays them on a custom calendar, and syncs with wearables (Garmin, COROS, Strava).
 
 **Core Value:** A runner can generate an AI-powered training plan and view it on their calendar — this flow must work end-to-end before anything else ships.
 
@@ -13,7 +13,7 @@ Pickpacer is an AI-powered training plan generator for runners. It migrates the 
 - **Solo**: One developer — phases must be sequenced to avoid blocking dependencies
 - **Live users**: 100–1,000 active users on production — data migration must be scripted, validated, and reversible; downtime window must be planned
 - **Logic freeze**: Zero business logic changes — if a change is needed for a technical reason, document it explicitly and confirm before implementing
-- **Node 20**: All Lambdas must run on Node 20 — verify every package in the layer is compatible before migration starts
+- **Node 24**: All Lambdas must run on Node 24 (LTS since October 2025) — verify every package in the layer is compatible before migration starts
 - **No public S3**: All file access via presigned URLs only — no exceptions
 - **Secrets**: Nothing hardcoded — all credentials go to AWS Secrets Manager or SSM before any Lambda is deployed
 - **Resources manual**: All AWS resources created manually (not via Amplify auto-provisioning) — document each before creating
@@ -50,25 +50,25 @@ Pickpacer is an AI-powered training plan generator for runners. It migrates the 
 ### Amazon Bedrock AI
 | Technology | Version | Purpose | Why |
 |------------|---------|---------|-----|
-| @aws-sdk/client-bedrock-runtime | ~3.x latest | Invoke Bedrock models | AWS SDK v3; v2 not bundled in Node 20 Lambda runtime |
+| @aws-sdk/client-bedrock-runtime | ~3.x latest | Invoke Bedrock models | AWS SDK v3; v2 not bundled in Node 24 Lambda runtime |
 | @anthropic-ai/bedrock-sdk | latest | Anthropic SDK for Bedrock | Thinner wrapper; alternative to raw @aws-sdk approach |
 ### Mobile — Capacitor
 | Technology | Version | Purpose | Why |
 |------------|---------|---------|-----|
-| @capacitor/core | ~7.x | iOS + Android bridge | **Use v7, NOT v8.** Capacitor 8 requires Node 22+; this project uses Node 20 |
-| @capacitor/ios | ~7.x | iOS platform | Requires Xcode 16+, iOS 14+ deployment target |
-| @capacitor/android | ~7.x | Android platform | Requires Android Studio Ladybug 2024.2.1+, minSdk 23 |
-| @capacitor/push-notifications | ~7.x | FCM + APNs push | Official plugin; uses Firebase on Android, APNs on iOS |
-| @capacitor/app | ~7.x | App lifecycle + deep links | Needed for OAuth redirect handling via `appUrlOpen` event |
-| @capacitor/status-bar | ~7.x | Status bar control | iOS/Android status bar customization |
-| @capacitor/splash-screen | ~7.x | Splash screen | Native splash before web loads |
-| @capacitor/camera | ~7.x | Camera access | If profile photo upload needed |
-| @capacitor/preferences | ~7.x | Key-value storage | Lightweight local storage for tokens/settings |
-### Node 20 Lambda Runtime
+| @capacitor/core | ~8.x | iOS + Android bridge | Capacitor 8 requires Node 22+; this project uses Node 24 (LTS) ✓ |
+| @capacitor/ios | ~8.x | iOS platform | Requires Xcode 16+, iOS 16+ minimum deployment target |
+| @capacitor/android | ~8.x | Android platform | Requires Android Studio Ladybug 2024.2.1+, minSdk 23 |
+| @capacitor/push-notifications | ~8.x | FCM + APNs push | Official plugin; uses Firebase on Android, APNs on iOS |
+| @capacitor/app | ~8.x | App lifecycle + deep links | Needed for OAuth redirect handling via `appUrlOpen` event |
+| @capacitor/status-bar | ~8.x | Status bar control | iOS/Android status bar customization |
+| @capacitor/splash-screen | ~8.x | Splash screen | Native splash before web loads |
+| @capacitor/camera | ~8.x | Camera access | If profile photo upload needed |
+| @capacitor/preferences | ~8.x | Key-value storage | Lightweight local storage for tokens/settings |
+### Node 24 Lambda Runtime
 | Technology | Version | Purpose | Why |
 |------------|---------|---------|-----|
-| Node.js | 20.x | Lambda runtime | Target runtime per project spec; Node 14/16 EOL |
-| @aws-sdk/client-dynamodb | ~3.x | DynamoDB access | v2 not bundled in Node 20 Lambda; must use v3 |
+| Node.js | 24.x | Lambda runtime | LTS since October 2025; Node 14/16/20 EOL path; enables Capacitor 8 |
+| @aws-sdk/client-dynamodb | ~3.x | DynamoDB access | v2 not bundled in Node 24 Lambda; must use v3 |
 | @aws-sdk/lib-dynamodb | ~3.x | DynamoDB Document Client | Higher-level marshaling on top of client-dynamodb |
 | @aws-sdk/client-sqs | ~3.x | SQS send/receive | Required for training plan async pipeline |
 | @aws-sdk/client-sns | ~3.x | SNS publish (SMS) | SMS notifications |
@@ -79,18 +79,18 @@ Pickpacer is an AI-powered training plan generator for runners. It migrates the 
 ### Third-Party Integrations (Lambda Layer)
 | Technology | Package | Notes |
 |------------|---------|-------|
-| Strava | `strava-v3` (latest) | Use strava-v3, not the stale `strava` package (inactive). Verify Node 20 engine field before pinning |
+| Strava | `strava-v3` (latest) | Use strava-v3, not the stale `strava` package (inactive). Verify Node 24 engine field before pinning |
 | PayMongo | `paymongo-node` (official) | Use `webhooks.constructEvent()` for signature validation |
-| COROS | `coros-connect` | Existing package — audit for Node 20 engine compatibility before migration |
+| COROS | `coros-connect` | Existing package — audit for Node 24 engine compatibility before migration |
 | Garmin | Custom OAuth implementation | Garmin does not provide an npm SDK; implement OAuth 2.0 PKCE manually using `node-fetch` or built-in `fetch` |
-| Axios / node-fetch | Latest | HTTP client for third-party API calls; Node 20 has native `fetch` — prefer it over axios unless complex interceptors needed |
+| Axios / node-fetch | Latest | HTTP client for third-party API calls; Node 24 has native `fetch` (stable) — prefer it over axios unless complex interceptors needed |
 ## Amplify Gen 1 → Gen 2: Migration Map
 ### Feature-by-Feature Status
 | Gen 1 Feature | Gen 2 Equivalent | Status | Notes |
 |---------------|-----------------|--------|-------|
 | `amplify/backend/api` (AppSync + GraphQL SDL) | `amplify/data/resource.ts` (TypeScript schema) | Different syntax — requires full rewrite | Gen 2 uses `a.schema()` builder, not GraphQL SDL |
 | `amplify/backend/auth` (amplify push config) | `amplify/auth/resource.ts` (defineAuth) | Direct equivalent | OAuth, groups, MFA all supported |
-| `amplify/backend/function` (CLI-managed) | `amplify/functions/*/resource.ts` (defineFunction) | Direct equivalent | Node 20 runtime set via `runtime: 20` |
+| `amplify/backend/function` (CLI-managed) | `amplify/functions/*/resource.ts` (defineFunction) | Direct equivalent | Node 24 runtime set via `runtime: 24` |
 | Lambda Layers (Gen 1 `amplify/backend/function/LambdaLayerXxx`) | `layers` property in `defineFunction` | Supported | ARN-based reference; max 5 layers per function |
 | `amplify/backend/storage` (S3 + Cognito access rules) | `amplify/storage/resource.ts` (defineStorage) | Direct equivalent | Auth/guest access patterns available |
 | DataStore (offline sync) | NOT in Gen 2 | Missing — not needed | paxers_amplify_4 uses direct AppSync, not DataStore |
@@ -113,7 +113,7 @@ Pickpacer is an AI-powered training plan generator for runners. It migrates the 
 |-------|--------------------------|-------|
 | Primary: Claude Sonnet 4.6 | `global.anthropic.claude-sonnet-4-6` | `global.` prefix = cross-region routing |
 | Fallback: Claude Sonnet 4.5 | `global.anthropic.claude-sonnet-4-5-20250929-v1:0` | Confirmed available globally |
-### AWS SDK v3 Call Pattern (Node 20 Lambda)
+### AWS SDK v3 Call Pattern (Node 24 Lambda)
 - Context window: 1,000,000 tokens (1M)
 - Max output tokens: 64,000 tokens
 - Per `aiBatchResultProcessor` patterns — set `max_tokens` per call based on plan complexity
@@ -134,12 +134,13 @@ Pickpacer is an AI-powered training plan generator for runners. It migrates the 
 # Terminal 1: Amplify sandbox (deploys backend changes to cloud continuously)
 # Terminal 2: Vite dev server
 ## Capacitor: Mobile Build Setup
-### Capacitor 7 — Why Not 8
-### iOS Requirements (Capacitor 7)
+### Capacitor 8 — Why Not 7
+Node 24 satisfies Capacitor 8's Node 22+ requirement. Use Capacitor 8 — it is the current release and defaults to SPM for iOS (no CocoaPods setup required).
+### iOS Requirements (Capacitor 8)
 - Xcode 16+ (iOS SDK 18)
-- iOS 14+ minimum deployment target
-- CocoaPods (default; SPM is Capacitor 8 default)
-### Android Requirements (Capacitor 7)
+- iOS 16+ minimum deployment target (Capacitor 8 raised the floor from iOS 14 — users on iOS 14/15 cannot use the app)
+- SPM (default in Capacitor 8; CocoaPods is no longer needed)
+### Android Requirements (Capacitor 8)
 - Android Studio Ladybug 2024.2.1+
 - Java JDK 21
 - minSdkVersion 23
@@ -148,7 +149,7 @@ Pickpacer is an AI-powered training plan generator for runners. It migrates the 
 ### OAuth Deep Link Setup (Garmin, COROS, Strava)
 - iOS: `Info.plist` → `CFBundleURLTypes`
 - Android: `AndroidManifest.xml` → `intent-filter` with `android.intent.action.VIEW`
-## Node 20 Lambda: Key Breaking Changes from Node 14/16
+## Node 24 Lambda: Key Breaking Changes from Node 14/16
 ### 1. AWS SDK v2 Not Available (CRITICAL)
 ### 2. CommonJS vs ESM
 ### 3. OpenSSL Legacy Provider Removed
@@ -160,11 +161,11 @@ Pickpacer is an AI-powered training plan generator for runners. It migrates the 
 | Category | Recommended | Alternative | Why Not |
 |----------|-------------|-------------|---------|
 | Lambda invocation | `@aws-sdk/client-bedrock-runtime` (InvokeModelCommand) | `@anthropic-ai/bedrock-sdk` | Extra dependency; existing paxers_amplify_4 uses raw SDK; migration = minimal change |
-| Capacitor version | Capacitor 7 | Capacitor 8 | Cap 8 requires Node 22+; this project is pinned to Node 20 |
+| Capacitor version | Capacitor 8 | Capacitor 7 | Node 24 satisfies Cap 8's Node 22+ requirement; Cap 8 adds SPM default and iOS 16+ baseline |
 | Vite plugin | `@vitejs/plugin-react-swc` | `@vitejs/plugin-react` (Babel) | SWC is faster; already in Minimal UI template |
 | Data schema | Amplify Gen 2 TypeScript schema | AppSync standalone + SDL | Gen 2 schema provides end-to-end TypeScript types; better DX |
 | Secret management | AWS Secrets Manager via `secret()` in defineFunction | SSM Parameter Store | Secrets Manager is more appropriate for high-value credentials; supports rotation |
-| HTTP client in Lambda | Native `fetch` (Node 18+) | `axios`, `node-fetch` | Node 20 has fetch built-in; reduces layer size |
+| HTTP client in Lambda | Native `fetch` (Node 18+) | `axios`, `node-fetch` | Node 24 has stable native fetch; reduces layer size |
 | OAuth in mobile | `@capacitor/app` + custom code | `@byteowls/capacitor-oauth2` | Garmin/COROS use non-standard OAuth; custom gives more control; keeps layer thin |
 ## Installation Reference
 ### Frontend (pickpacer web)
@@ -174,7 +175,7 @@ Pickpacer is an AI-powered training plan generator for runners. It migrates the 
 ### Lambda Layer (shared helpers)
 # Core AWS SDK v3 clients (do NOT include — available in runtime)
 # Only custom/third-party packages go in layer
-# Audit coros-connect for Node 20 compatibility before including
+# Audit coros-connect for Node 24 compatibility before including
 # Add node-fetch only if native fetch is insufficient
 ### Backend (Amplify Gen 2)
 # Install backend toolchain
@@ -194,7 +195,7 @@ Pickpacer is an AI-powered training plan generator for runners. It migrates the 
 - [Capacitor 7 GA Announcement](https://ionic.io/blog/capacitor-7-has-hit-ga)
 - [Capacitor 8 Update Guide](https://capacitorjs.com/docs/updating/8-0)
 - [Capacitor Push Notifications Plugin](https://capacitorjs.com/docs/apis/push-notifications)
-- [Node.js 20 Lambda Runtime — AWS Blog](https://aws.amazon.com/blogs/compute/node-js-20-x-runtime-now-available-in-aws-lambda/)
+- [Node.js 20 Lambda Runtime — AWS Blog](https://aws.amazon.com/blogs/compute/node-js-20-x-runtime-now-available-in-aws-lambda/) *(reference — project uses Node 24)*
 - [Global Cross-Region Inference for Singapore — AWS Blog](https://aws.amazon.com/blogs/machine-learning/global-cross-region-inference-for-latest-anthropic-claude-opus-sonnet-and-haiku-models-on-amazon-bedrock-in-thailand-malaysia-singapore-indonesia-and-taiwan/)
 - Minimal UI Free TypeScript — verified locally at `/home/lenovo/material-kit-react/package.json`
 <!-- GSD:stack-end -->

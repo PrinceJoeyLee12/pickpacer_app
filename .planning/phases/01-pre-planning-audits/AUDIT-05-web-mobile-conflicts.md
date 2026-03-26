@@ -1,9 +1,9 @@
 # AUDIT-05: Web vs Mobile Conflict Matrix
 
-**Source:** REQUIREMENTS.md (AUDIT-05 row, MOBILE-01 through MOBILE-08), CONTEXT.md, research on Capacitor 7 behavior
+**Source:** REQUIREMENTS.md (AUDIT-05 row, MOBILE-01 through MOBILE-08), CONTEXT.md, research on Capacitor 8 behavior
 **Produced:** 2026-03-26
 
-Seven conflict areas exist between the web (React + Vite + React Router v7) and Capacitor 7 mobile builds. Four are rated HIGH risk: OAuth redirects for Garmin (different redirect URI per platform), push notification registration (FCM/APNs infrastructure does not exist in source), deep link handling (Capacitor WebView needs `appUrlOpen` event routing), and routing (BrowserRouter vs HashRouter/MemoryRouter). One additional HIGH-risk conflict applies specifically to Amplify `signInWithRedirect` — on Capacitor, the Hosted UI flow requires a `@capacitor/browser` workaround (MOBILE-06); email/password auth is unaffected. One MEDIUM risk: keyboard and safe area handling on iOS (virtual keyboard pushes layout; home indicator obscures bottom nav). Two LOW risks: file storage (S3 presigned URLs work identically in browser and Capacitor WebView — CORS update only) and camera (no current camera feature; low priority). All conflicts have documented resolution directions mapped to specific MOBILE-* requirement IDs that gate Phase 9.
+Seven conflict areas exist between the web (React + Vite + React Router v7) and Capacitor 8 mobile builds. **Note:** Capacitor 8 raises the iOS minimum to iOS 16+ and defaults to SPM (not CocoaPods) for iOS native project setup. Four are rated HIGH risk: OAuth redirects for Garmin (different redirect URI per platform), push notification registration (FCM/APNs infrastructure does not exist in source), deep link handling (Capacitor WebView needs `appUrlOpen` event routing), and routing (BrowserRouter vs HashRouter/MemoryRouter). One additional HIGH-risk conflict applies specifically to Amplify `signInWithRedirect` — on Capacitor, the Hosted UI flow requires a `@capacitor/browser` workaround (MOBILE-06); email/password auth is unaffected. One MEDIUM risk: keyboard and safe area handling on iOS (virtual keyboard pushes layout; home indicator obscures bottom nav). Two LOW risks: file storage (S3 presigned URLs work identically in browser and Capacitor WebView — CORS update only) and camera (no current camera feature; low priority). All conflicts have documented resolution directions mapped to specific MOBILE-* requirement IDs that gate Phase 9.
 
 ---
 
@@ -48,4 +48,4 @@ All HIGH and MEDIUM conflicts must be resolved before Phase 9 mobile build compl
 | INFRA-04 | File storage CORS — Capacitor origins added to S3 CORS config (Phase 2, not Phase 9) |
 | PROF-01 | Camera — no immediate action; `@capacitor/camera` available if needed for future avatar capture |
 
-**Note:** MOBILE-07 (offline cache via Capacitor Preferences) and MOBILE-01 (Capacitor integration setup) are Phase 9 requirements but do not correspond to a specific web/mobile conflict identified in this matrix — they are new mobile-only capabilities.
+**Note:** MOBILE-07 (offline cache via Capacitor Preferences) and MOBILE-01 (Capacitor 8 integration setup) are Phase 9 requirements but do not correspond to a specific web/mobile conflict identified in this matrix — they are new mobile-only capabilities. **Capacitor 8 setup note:** iOS native project uses SPM (Swift Package Manager) by default — no CocoaPods `pod install` needed. iOS 16+ minimum deployment target applies.

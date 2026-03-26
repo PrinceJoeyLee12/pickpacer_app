@@ -2,7 +2,7 @@
 
 ## Overview
 
-Pickpacer migrates a live production app (paxers_amplify_4, 100–1k users) from React JS + Amplify Gen 1 + Node 14/16 Lambdas to React TS + Amplify Gen 2 + Node 20 Lambdas, wrapped in Capacitor for iOS/Android, within a 1-month hard deadline. The migration is strictly logic-preserving: no feature changes, only runtime/platform upgrades and branding rename. Ten phases progress from pre-code audits through infrastructure, the gating AI pipeline, Lambda migration, data migration, frontend, integrations, mobile, and security hardening — in a dependency-constrained order where each phase unblocks the next.
+Pickpacer migrates a live production app (paxers_amplify_4, 100–1k users) from React JS + Amplify Gen 1 + Node 14/16 Lambdas to React TS + Amplify Gen 2 + Node 24 Lambdas, wrapped in Capacitor 8 for iOS/Android, within a 1-month hard deadline. The migration is strictly logic-preserving: no feature changes, only runtime/platform upgrades and branding rename. Ten phases progress from pre-code audits through infrastructure, the gating AI pipeline, Lambda migration, data migration, frontend, integrations, mobile, and security hardening — in a dependency-constrained order where each phase unblocks the next.
 
 ## Phases
 
@@ -68,7 +68,7 @@ Plans:
 **Depends on**: Phase 2
 **Requirements**: LAYER-01, LAYER-02, LAYER-03, LAYER-04, LAYER-05, SCHEMA-01, SCHEMA-02, SCHEMA-03, SCHEMA-04, SCHEMA-05, SCHEMA-06
 **Success Criteria** (what must be TRUE):
-  1. The Lambda layer deploys to Node 20 runtime without errors; `sharp` is rebuilt for Node 20 + Linux x64 and `node-fetch` v2 is confirmed compatible
+  1. The Lambda layer deploys to Node 24 runtime without errors; `sharp` ^0.33.x is rebuilt for Node 24 + Linux x64 and `node-fetch` v2 is confirmed compatible
   2. Shared helper modules (S3, DynamoDB, error factory, secrets cache) are importable from any Lambda that attaches the layer
   3. All RETAIN models from the schema audit appear in the Gen 2 TypeScript schema with owner-based and group-based authorization rules applied
   4. All REMOVE models (events, organizations, registration, race bibs) are absent from the Gen 2 schema
@@ -149,7 +149,7 @@ Plans:
 **Depends on**: Phase 7 (web app complete), Phase 8 (Garmin OAuth deep link defined), Phase 1 (conflict matrix must be in hand)
 **Requirements**: MOBILE-01, MOBILE-02, MOBILE-03, MOBILE-04, MOBILE-05, MOBILE-06, MOBILE-07, MOBILE-08
 **Success Criteria** (what must be TRUE):
-  1. The app builds successfully with `cap build ios` and `cap build android` against Node 20 and Capacitor 7
+  1. The app builds successfully with `cap build ios` and `cap build android` against Node 24 and Capacitor 8
   2. React Router uses `HashRouter` (or `MemoryRouter`) — navigation works correctly inside the Capacitor WebView on both platforms
   3. Push notifications are delivered on device after plan generation completes
   4. The Garmin OAuth callback deep link (`pickpacer://`) opens the app correctly on both iOS and Android
