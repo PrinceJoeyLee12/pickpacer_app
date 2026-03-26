@@ -12,7 +12,7 @@ Pickpacer migrates a live production app (paxers_amplify_4, 100–1k users) from
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Pre-Planning Audits** - Produce six audit documents before any code is written
+- [ ] **Phase 1: Pre-Planning Audits** - Produce audit documents covering backend and frontend before any code is written
 - [ ] **Phase 2: Amplify Gen 2 Scaffold + Infrastructure** - Initialize new repo, scaffold Gen 2 backend, provision all AWS infrastructure
 - [ ] **Phase 3: Lambda Layer + Data Schema** - Upgrade shared Lambda layer to Node 20 and write Amplify Gen 2 TypeScript schema
 - [ ] **Phase 4: Training Plan Pipeline (Gating)** - Migrate the three AI pipeline Lambdas and notifications end-to-end
@@ -26,7 +26,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 ## Phase Details
 
 ### Phase 1: Pre-Planning Audits
-**Goal**: All six audit documents exist and the developer has zero blind spots before writing a single line of migration code
+**Goal**: All audit documents exist and the developer has zero blind spots — backend (Lambda layer, custom services, SQS/SNS, schema, web/mobile conflicts, Lambda quality) and frontend (pages, Redux, shared code, packages/modules) — before writing a single line of migration code
 **Depends on**: Nothing (first phase)
 **Requirements**: AUDIT-01, AUDIT-02, AUDIT-03, AUDIT-04, AUDIT-05, AUDIT-06
 **Success Criteria** (what must be TRUE):
@@ -36,11 +36,16 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. Every model in `schema.graphql` is classified RETAIN/REMOVE/FLAG with downstream relation impact documented
   5. A web vs mobile conflict matrix exists covering OAuth redirects, push notifications, deep links, routing, camera, and keyboard/safe area
   6. Every in-scope Lambda has a quality assessment with identified issues, proposed improvements, and logic change risk rating
-**Plans**: 3 plans
+  7. Every in-scope frontend page has a component tree, Redux usage map, and Capacitor flags documented
+  8. The full Redux store shape, middleware chain, and per-slice inventory are documented with a v1 migration decision
+  9. All shared code files (utils/common, constants/common) are inventoried with stale-layer reconciliation and packages/shared migration design
+  10. Every frontend package has a REUSE/REPLACE/DROP verdict and every API module has a Gen 2 migration pattern
+**Plans**: 4 plans
 Plans:
 - [ ] 01-01-PLAN.md — Lambda layer package audit (AUDIT-01) + per-Lambda quality assessment (AUDIT-06)
-- [ ] 01-02-PLAN.md — Custom services inventory (AUDIT-02) + SQS/SNS inventory (AUDIT-03)
+- [x] 01-02-PLAN.md — Custom services inventory (AUDIT-02) + SQS/SNS inventory (AUDIT-03)
 - [ ] 01-03-PLAN.md — Schema model classification (AUDIT-04) + web vs mobile conflict matrix (AUDIT-05)
+- [ ] 01-04-PLAN.md — Frontend pages, Redux state, shared-code & package audit (AUDIT-07 through AUDIT-10)
 **Rollback**: No code exists yet — abandon any draft documents and restart
 
 ### Phase 2: Amplify Gen 2 Scaffold + Infrastructure
@@ -173,7 +178,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Pre-Planning Audits | 0/3 | Planning complete | - |
+| 1. Pre-Planning Audits | 1/4 | In Progress|  |
 | 2. Amplify Gen 2 Scaffold + Infrastructure | 0/TBD | Not started | - |
 | 3. Lambda Layer + Data Schema | 0/TBD | Not started | - |
 | 4. Training Plan Pipeline (Gating) | 0/TBD | Not started | - |
