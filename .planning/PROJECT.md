@@ -43,7 +43,7 @@ A runner can generate an AI-powered training plan and view it on their calendar 
 - [ ] Mobile build: Capacitor iOS + Android, conflict matrix resolved
 - [ ] Security hardening: field-level auth, IAM least privilege, secrets in Secrets Manager
 - [ ] All `paxers` branding replaced with `pickpacer` everywhere
-- [ ] Pre-planning deliverables produced before any code: Lambda layer audit, custom services audit, SQS/SNS inventory, schema model status table, web/mobile conflict matrix, per-Lambda quality assessment
+- [x] Pre-planning deliverables produced before any code: Lambda layer audit, custom services audit, SQS/SNS inventory, schema model status table, web/mobile conflict matrix, per-Lambda quality assessment — *Validated in Phase 01: pre-planning-audits*
 
 ### Out of Scope
 
@@ -102,7 +102,7 @@ A runner can generate an AI-powered training plan and view it on their calendar 
 | Presigned URLs only for S3 | No public bucket access, security requirement | — Pending |
 | Lambda layer for shared helpers | Reduces duplication across 16 Lambdas, single upgrade point | — Pending |
 | PayMongo for payments | Existing provider, working integration — migrate only | — Pending |
-| Pre-planning deliverables before code | Six audits ensure no surprises mid-migration | — Pending |
+| Pre-planning deliverables before code | Six audits ensure no surprises mid-migration | ✓ Complete — 10 audit docs produced (AUDIT-01 through AUDIT-10) |
 
 ---
 
@@ -124,4 +124,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-25 after initialization*
+*Last updated: 2026-03-26 — Phase 01 complete (pre-planning-audits: 10 audit docs, all phases unblocked)*
