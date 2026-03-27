@@ -39,6 +39,30 @@
       "require_symbols": false,
       "require_uppercase": false
     },
+    "oauth": {
+      "identity_providers": [
+        "GOOGLE"
+      ],
+      "redirect_sign_in_uri": [
+        "http://localhost:5173/",
+        "https://pickpacer.com/callback",
+        "myapp://callback"
+      ],
+      "redirect_sign_out_uri": [
+        "http://localhost:5173/",
+        "https://pickpacer.com/",
+        "myapp://"
+      ],
+      "response_type": "code",
+      "scopes": [
+        "phone",
+        "email",
+        "openid",
+        "profile",
+        "aws.cognito.signin.user.admin"
+      ],
+      "domain": "a8ecb2ead1158f482e8a.auth.ap-southeast-1.amazoncognito.com"
+    },
     "unauthenticated_identities_enabled": true
   },
   "data": {
@@ -123,5 +147,30 @@
       "nonModels": {}
     }
   },
-  "version": "1.4"
+  "version": "1.4",
+  "custom": {
+    "aiBatchQueueUrl": "https://sqs.ap-southeast-1.amazonaws.com/865210472758/pickpacer-aiBatch-dev.fifo",
+    "aiBatchQueueArn": "arn:aws:sqs:ap-southeast-1:865210472758:pickpacer-aiBatch-dev.fifo",
+    "notificationsQueueUrl": "https://sqs.ap-southeast-1.amazonaws.com/865210472758/pickpacer-notifications-dev.fifo",
+    "notificationsQueueArn": "arn:aws:sqs:ap-southeast-1:865210472758:pickpacer-notifications-dev.fifo",
+    "paymentWebhookQueueUrl": "https://sqs.ap-southeast-1.amazonaws.com/865210472758/pickpacer-paymentWebhook-dev.fifo",
+    "paymentWebhookQueueArn": "arn:aws:sqs:ap-southeast-1:865210472758:pickpacer-paymentWebhook-dev.fifo",
+    "paymentFailQueueUrl": "https://sqs.ap-southeast-1.amazonaws.com/865210472758/pickpacer-paymentFail-dev.fifo",
+    "paymentFailQueueArn": "arn:aws:sqs:ap-southeast-1:865210472758:pickpacer-paymentFail-dev.fifo",
+    "paymentSuccessQueueUrl": "https://sqs.ap-southeast-1.amazonaws.com/865210472758/pickpacer-paymentSuccess-dev.fifo",
+    "paymentSuccessQueueArn": "arn:aws:sqs:ap-southeast-1:865210472758:pickpacer-paymentSuccess-dev.fifo",
+    "trainingPlanQueueUrl": "https://sqs.ap-southeast-1.amazonaws.com/865210472758/pickpacer-trainingPlan-dev.fifo",
+    "trainingPlanQueueArn": "arn:aws:sqs:ap-southeast-1:865210472758:pickpacer-trainingPlan-dev.fifo",
+    "scheduledTasksQueueUrl": "https://sqs.ap-southeast-1.amazonaws.com/865210472758/pickpacer-scheduledTasks-dev",
+    "scheduledTasksQueueArn": "arn:aws:sqs:ap-southeast-1:865210472758:pickpacer-scheduledTasks-dev",
+    "wearableSyncQueueUrl": "https://sqs.ap-southeast-1.amazonaws.com/865210472758/pickpacer-wearableSync-dev",
+    "wearableSyncQueueArn": "arn:aws:sqs:ap-southeast-1:865210472758:pickpacer-wearableSync-dev",
+    "emailNotificationTopicArn": "arn:aws:sns:ap-southeast-1:865210472758:pickpacer-emailNotification-dev",
+    "trainingPlanNotificationsTopicArn": "arn:aws:sns:ap-southeast-1:865210472758:pickpacer-trainingPlanNotifications-dev",
+    "smsNotificationTopicArn": "arn:aws:sns:ap-southeast-1:865210472758:pickpacer-smsNotification-dev",
+    "assetsBucketName": "amplify-pickpacerinit-lenovo--assetsbucket5cb76180-ewv48kpuhajo",
+    "trainingPlansBucketName": "amplify-pickpacerinit-len-trainingplansbucket289df-yazk8zule08r",
+    "exportsBucketName": "amplify-pickpacerinit-lenovo-exportsbucket5a12738b-kkzqvzvnmpus",
+    "lambdaArtifactsBucketName": "amplify-pickpacerinit-len-lambdaartifactsbucket8bc-xhovrad7j1eg"
+  }
 }
