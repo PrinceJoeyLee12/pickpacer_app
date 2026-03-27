@@ -263,14 +263,12 @@ const lambdaArtifactsBucket = new s3.Bucket(infraStack, 'LambdaArtifactsBucket',
   autoDeleteObjects: true,
 });
 
-// EventBridge rule skeleton (INFRA-05 — D-16: schedule from AWS console)
+// EventBridge rule (INFRA-05 — D-16: 30-minute interval from paxers_amplify_4 scheduledTasksRunner)
 // Target Lambda wired in Phase 4/5 when pickpacer-scheduledTasksRunner-{env} is defined
 const scheduledTasksRule = new events.Rule(infraStack, 'ScheduledTasksRule', {
   ruleName: `pickpacer-scheduledTasksRule-${env}`,
-  // TODO(D-16): Replace with actual schedule from AWS console
-  // Read from: CloudFormation -> paxers_amplify_4 stacks -> Parameters -> scheduledTasksRunner schedule
-  schedule: events.Schedule.rate(cdk.Duration.days(1)),
-  description: `Triggers pickpacer-scheduledTasksRunner-${env} Lambda`,
+  schedule: events.Schedule.rate(cdk.Duration.minutes(30)),
+  description: `Triggers pickpacer-scheduledTasksRunner-${env} Lambda every 30 minutes`,
 });
 // NOTE: No targets added — target Lambda is defined in Phase 4/5
 
