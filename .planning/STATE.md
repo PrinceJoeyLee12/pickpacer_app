@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Ready to execute
-stopped_at: Completed 04-training-plan-pipeline-gating-04-03-PLAN.md
-last_updated: "2026-03-27T07:51:56.351Z"
+stopped_at: Completed 04-02-PLAN.md
+last_updated: "2026-03-27T07:57:54.211Z"
 progress:
   total_phases: 10
   completed_phases: 3
   total_plans: 12
-  completed_plans: 10
+  completed_plans: 11
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-03-25)
 ## Current Position
 
 Phase: 04 (training-plan-pipeline-gating) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 
 ## Performance Metrics
 
@@ -56,6 +56,7 @@ Plan: 2 of 3
 | Phase 03-lambda-layer-data-schema P03-02 | 619 | 4 tasks | 2 files |
 | Phase 03-lambda-layer-data-schema P03-01 | 45 | 7 tasks | 12 files |
 | Phase 04-training-plan-pipeline-gating P04-03 | 6 min | 1 tasks | 1 files |
+| Phase 04 P04-02 | 12 | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -95,6 +96,10 @@ Recent decisions affecting current work:
 - [Phase 03-lambda-layer-data-schema]: D-31: Zero custom VTL files in source — all 37 RETAIN models use Amplify Gen 2 auto-generated CRUDL resolvers; no JS resolver replacements needed (SCHEMA-05)
 - [Phase 03-lambda-layer-data-schema]: Package versions corrected: ^3.700.0 not available for @aws-sdk/* packages — used ^3.1018.0 for most, ^3.374.0 for signature-v4, ^3.972.26 for credential-provider-node
 - [Phase 03-lambda-layer-data-schema]: vitest installed as devDependency in layer package.json — layer is standalone deployable unit, tests live with the code they test
+- [Phase 04]: X-Movider-APIKey header used for Movider auth (plan spec) vs form-urlencoded api_key in source — plan takes precedence
+- [Phase 04]: SES SendEmailCommand (SDK v3) used instead of source sendRawEmail — simpler HTML email flow
+- [Phase 04]: invoicingSending.ts converted from require() CommonJS to import ESM — no logic changes, preserved exactly per D-21
+- [Phase 04]: Layer package.json extended with @aws-sdk/client-ses, @aws-sdk/client-sns, @aws-sdk/client-sqs at ^3.1018.0 — Rule 3 auto-fix (blocking issue)
 
 ### Pending Todos
 
@@ -108,6 +113,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-27T07:51:56.349Z
-Stopped at: Completed 04-training-plan-pipeline-gating-04-03-PLAN.md
+Last session: 2026-03-27T07:57:54.208Z
+Stopped at: Completed 04-02-PLAN.md
 Resume file: None

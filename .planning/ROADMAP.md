@@ -97,7 +97,7 @@ Plans:
 **Plans**: 3 plans
 Plans:
 - [ ] 04-01-PLAN.md -- AI pipeline Lambdas: generateTrainingPlan + aiProcessorHandler + aiBatchResultProcessor (PIPELINE-01 through PIPELINE-06)
-- [ ] 04-02-PLAN.md -- Notification Lambdas: processSendingSMS + emailProcessorFunction (NOTIF-01, NOTIF-02)
+- [x] 04-02-PLAN.md -- Notification Lambdas: processSendingSMS + emailProcessorFunction (NOTIF-01, NOTIF-02)
 - [x] 04-03-PLAN.md -- CDK event source wiring: SQS EventSourceMappings + SNS subscriptions (all 5 Lambdas)
 **Rollback**: Roll back all three Lambda deployments to their prior versions; the frontend can still call the old flow in paxers_amplify_4 until cutover
 
