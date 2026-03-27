@@ -31,11 +31,11 @@
 
 ### Lambda Layer
 
-- [ ] **LAYER-01**: New layer `pickpacer-generalLayer-{env}` created using all packages from `paxersamplify4generalLambdaLayer/lib/nodejs/package.json` as the baseline — no package removed without explicit justification
-- [ ] **LAYER-02**: All packages verified or upgraded for Node 24 compatibility — `sharp` upgraded to ^0.33.x and rebuilt with correct Node 24 + Linux x64 target (removing old `--target=10.15.0` flag), `node-fetch` v2 confirmed compatible or minimal shim added
-- [ ] **LAYER-03**: Shared helper modules added to layer: centralized S3 helper (`upload()`, `getPresignedUrl()`, `delete()`), DynamoDB wrapper (`get()`, `put()`, `query()`, `batchWrite()`), structured error factory, secrets cache helper
-- [ ] **LAYER-04**: Layer `engines` field updated to `"node": "24.x"` and install script corrected for Node 24 Lambda target
-- [ ] **LAYER-05**: Layer helpers tested independently before any Lambda depends on them
+- [x] **LAYER-01**: New layer `pickpacer-generalLayer-{env}` created using all packages from `paxersamplify4generalLambdaLayer/lib/nodejs/package.json` as the baseline — no package removed without explicit justification
+- [x] **LAYER-02**: All packages verified or upgraded for Node 24 compatibility — `sharp` upgraded to ^0.33.x and rebuilt with correct Node 24 + Linux x64 target (removing old `--target=10.15.0` flag), `node-fetch` v2 confirmed compatible or minimal shim added
+- [x] **LAYER-03**: Shared helper modules added to layer: centralized S3 helper (`upload()`, `getPresignedUrl()`, `delete()`), DynamoDB wrapper (`get()`, `put()`, `query()`, `batchWrite()`), structured error factory, secrets cache helper
+- [x] **LAYER-04**: Layer `engines` field updated to `"node": "24.x"` and install script corrected for Node 24 Lambda target
+- [x] **LAYER-05**: Layer helpers tested independently before any Lambda depends on them
 
 ### Data Schema & Auth
 
@@ -223,11 +223,11 @@
 | INFRA-05 | Phase 2 | Complete |
 | INFRA-06 | Phase 2 | Pending |
 | BRAND-01 | Phase 2 | Complete |
-| LAYER-01 | Phase 3 | Pending |
-| LAYER-02 | Phase 3 | Pending |
-| LAYER-03 | Phase 3 | Pending |
-| LAYER-04 | Phase 3 | Pending |
-| LAYER-05 | Phase 3 | Pending |
+| LAYER-01 | Phase 3 | Complete |
+| LAYER-02 | Phase 3 | Complete |
+| LAYER-03 | Phase 3 | Complete |
+| LAYER-04 | Phase 3 | Complete |
+| LAYER-05 | Phase 3 | Complete |
 | SCHEMA-01 | Phase 3 | Complete |
 | SCHEMA-02 | Phase 3 | Complete |
 | SCHEMA-03 | Phase 3 | Complete |
