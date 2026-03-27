@@ -24,10 +24,10 @@
 
 - [ ] **INFRA-01**: Amplify Gen 2 project initialized with `amplify/backend.ts` TypeScript CDK entry point and `amplify_outputs.json` generated
 - [ ] **INFRA-02**: Two environments configured: `dev` (develop branch) and `prod` (main branch) in `ap-southeast-1`
-- [ ] **INFRA-03**: All 6 SQS queues provisioned via CDK custom stack with DLQs: `pickpacer-trainingPlan-{env}`, `pickpacer-aiBatch-{env}`, `pickpacer-notifications-{env}` (SNS topic), `pickpacer-paymentWebhook-{env}`, `pickpacer-scheduledTasks-{env}`, `pickpacer-wearableSync-{env}`
+- [ ] **INFRA-03**: All 8 SQS queues provisioned via CDK custom stack with DLQs: `pickpacer-aiBatch-{env}`, `pickpacer-notifications-{env}`, `pickpacer-paymentWebhook-{env}`, `pickpacer-paymentFail-{env}`, `pickpacer-paymentSuccess-{env}`, `pickpacer-trainingPlan-{env}`, `pickpacer-scheduledTasks-{env}`, `pickpacer-wearableSync-{env}` (5 migrated FIFO + 1 new FIFO + 2 new Standard, per AUDIT-03)
 - [ ] **INFRA-04**: All 4 S3 buckets provisioned: `pickpacer-assets-{env}`, `pickpacer-training-plans-{env}` (SSE-KMS, versioned), `pickpacer-exports-{env}` (lifecycle policy), `pickpacer-lambda-artifacts-{env}` — all with no public access, CORS configured for web + Capacitor origins
 - [ ] **INFRA-05**: EventBridge rule provisioned for `pickpacer-scheduledTasks-{env}` → `pickpacer-scheduledTasksRunner-{env}` Lambda
-- [ ] **INFRA-06**: SNS topic `pickpacer-notifications-{env}` configured with SES subscription (email) and SNS-to-SMS routing
+- [ ] **INFRA-06**: 3 SNS topics provisioned (`pickpacer-emailNotification-{env}`, `pickpacer-trainingPlanNotifications-{env}`, `pickpacer-smsNotification-{env}`); SES email subscription and SNS-to-SMS routing wired in Phase 4/5 when Lambda ARNs exist
 
 ### Lambda Layer
 

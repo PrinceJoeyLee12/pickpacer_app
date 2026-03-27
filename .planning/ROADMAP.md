@@ -55,14 +55,14 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. `ampx sandbox` runs without errors and `amplify_outputs.json` is committed in the repo
   2. Dev and prod environments are configured on separate branches (`develop` → dev, `main` → prod) in `ap-southeast-1`
-  3. All six SQS queues with DLQs and the SNS notifications topic are visible and named correctly in the AWS console
+  3. All eight SQS queues with DLQs and three SNS topics are visible and named correctly in the AWS console
   4. All four S3 buckets exist with no public access and CORS configured — no object is accessible via direct URL
   5. All `paxers` references are absent from the new repo — Lambda names, bucket names, queue names, env vars, and UI labels all use `pickpacer`
   6. Cognito User Pool supports both Google OAuth and email/password sign-in — Google Client ID and Secret are stored in AWS Secrets Manager, Hosted UI enabled
 **Plans**: 3 plans
 Plans:
 - [ ] 02-01-PLAN.md — Vite + React-TS project scaffold + Amplify Gen 2 backend init + first sandbox deployment (INFRA-01, BRAND-01)
-- [ ] 02-02-PLAN.md — CDK PickpacerInfraStack: SQS queues + DLQs + SNS topics + S3 buckets + EventBridge rule (INFRA-03, INFRA-04, INFRA-05, INFRA-06)
+- [ ] 02-02-PLAN.md — CDK PickpacerInfraStack: SQS queues + DLQs + SNS topics + S3 buckets + EventBridge rule (INFRA-03, INFRA-04, INFRA-05)
 - [ ] 02-03-PLAN.md — Google OAuth + Amplify Hosting branch environments + final verification (AUTH-01, INFRA-02, BRAND-01)
 **Rollback**: Delete the new repo and all CDK-created AWS resources; source app is untouched
 **UI hint**: yes
