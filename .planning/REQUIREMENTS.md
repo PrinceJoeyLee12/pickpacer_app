@@ -22,11 +22,11 @@
 
 ### Infrastructure
 
-- [ ] **INFRA-01**: Amplify Gen 2 project initialized with `amplify/backend.ts` TypeScript CDK entry point and `amplify_outputs.json` generated
+- [x] **INFRA-01**: Amplify Gen 2 project initialized with `amplify/backend.ts` TypeScript CDK entry point and `amplify_outputs.json` generated
 - [ ] **INFRA-02**: Two environments configured: `dev` (develop branch) and `prod` (main branch) in `ap-southeast-1`
-- [ ] **INFRA-03**: All 8 SQS queues provisioned via CDK custom stack with DLQs: `pickpacer-aiBatch-{env}`, `pickpacer-notifications-{env}`, `pickpacer-paymentWebhook-{env}`, `pickpacer-paymentFail-{env}`, `pickpacer-paymentSuccess-{env}`, `pickpacer-trainingPlan-{env}`, `pickpacer-scheduledTasks-{env}`, `pickpacer-wearableSync-{env}` (5 migrated FIFO + 1 new FIFO + 2 new Standard, per AUDIT-03)
-- [ ] **INFRA-04**: All 4 S3 buckets provisioned: `pickpacer-assets-{env}`, `pickpacer-training-plans-{env}` (SSE-KMS, versioned), `pickpacer-exports-{env}` (lifecycle policy), `pickpacer-lambda-artifacts-{env}` — all with no public access, CORS configured for web + Capacitor origins
-- [ ] **INFRA-05**: EventBridge rule provisioned for `pickpacer-scheduledTasks-{env}` → `pickpacer-scheduledTasksRunner-{env}` Lambda
+- [x] **INFRA-03**: All 8 SQS queues provisioned via CDK custom stack with DLQs: `pickpacer-aiBatch-{env}`, `pickpacer-notifications-{env}`, `pickpacer-paymentWebhook-{env}`, `pickpacer-paymentFail-{env}`, `pickpacer-paymentSuccess-{env}`, `pickpacer-trainingPlan-{env}`, `pickpacer-scheduledTasks-{env}`, `pickpacer-wearableSync-{env}` (5 migrated FIFO + 1 new FIFO + 2 new Standard, per AUDIT-03)
+- [x] **INFRA-04**: All 4 S3 buckets provisioned: `pickpacer-assets-{env}`, `pickpacer-training-plans-{env}` (SSE-KMS, versioned), `pickpacer-exports-{env}` (lifecycle policy), `pickpacer-lambda-artifacts-{env}` — all with no public access, CORS configured for web + Capacitor origins
+- [x] **INFRA-05**: EventBridge rule provisioned for `pickpacer-scheduledTasks-{env}` → `pickpacer-scheduledTasksRunner-{env}` Lambda
 - [ ] **INFRA-06**: 3 SNS topics provisioned (`pickpacer-emailNotification-{env}`, `pickpacer-trainingPlanNotifications-{env}`, `pickpacer-smsNotification-{env}`); SES email subscription and SNS-to-SMS routing wired in Phase 4/5 when Lambda ARNs exist
 
 ### Lambda Layer
@@ -145,7 +145,7 @@
 
 ### Branding
 
-- [ ] **BRAND-01**: All `paxers` references replaced with `pickpacer` — UI labels, Lambda names, env vars, DynamoDB table names, S3 bucket names, SNS/SQS names, CloudFormation stack names, Cognito pool names
+- [x] **BRAND-01**: All `paxers` references replaced with `pickpacer` — UI labels, Lambda names, env vars, DynamoDB table names, S3 bucket names, SNS/SQS names, CloudFormation stack names, Cognito pool names
 
 ---
 
@@ -216,13 +216,13 @@
 | AUDIT-05 | Phase 1 | Complete |
 | AUDIT-06 | Phase 1 | Complete |
 | AUTH-01 | Phase 2 | Pending |
-| INFRA-01 | Phase 2 | Pending |
+| INFRA-01 | Phase 2 | Complete |
 | INFRA-02 | Phase 2 | Pending |
-| INFRA-03 | Phase 2 | Pending |
-| INFRA-04 | Phase 2 | Pending |
-| INFRA-05 | Phase 2 | Pending |
+| INFRA-03 | Phase 2 | Complete |
+| INFRA-04 | Phase 2 | Complete |
+| INFRA-05 | Phase 2 | Complete |
 | INFRA-06 | Phase 2 | Pending |
-| BRAND-01 | Phase 2 | Pending |
+| BRAND-01 | Phase 2 | Complete |
 | LAYER-01 | Phase 3 | Pending |
 | LAYER-02 | Phase 3 | Pending |
 | LAYER-03 | Phase 3 | Pending |

@@ -61,8 +61,8 @@ Plans:
   6. Cognito User Pool supports both Google OAuth and email/password sign-in — Google Client ID and Secret are stored in AWS Secrets Manager, Hosted UI enabled
 **Plans**: 3 plans
 Plans:
-- [ ] 02-01-PLAN.md — Vite + React-TS project scaffold + Amplify Gen 2 backend init + first sandbox deployment (INFRA-01, BRAND-01)
-- [ ] 02-02-PLAN.md — CDK PickpacerInfraStack: SQS queues + DLQs + SNS topics + S3 buckets + EventBridge rule (INFRA-03, INFRA-04, INFRA-05)
+- [x] 02-01-PLAN.md — Vite + React-TS project scaffold + Amplify Gen 2 backend init + first sandbox deployment (INFRA-01, BRAND-01)
+- [x] 02-02-PLAN.md — CDK PickpacerInfraStack: SQS queues + DLQs + SNS topics + S3 buckets + EventBridge rule (INFRA-03, INFRA-04, INFRA-05)
 - [ ] 02-03-PLAN.md — Google OAuth + Amplify Hosting branch environments + final verification (AUTH-01, INFRA-02, BRAND-01)
 **Rollback**: Delete the new repo and all CDK-created AWS resources; source app is untouched
 **UI hint**: yes
