@@ -13,7 +13,7 @@ Pickpacer migrates a live production app (paxers_amplify_4, 100–1k users) from
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [ ] **Phase 1: Pre-Planning Audits** - Produce audit documents covering backend and frontend before any code is written
-- [ ] **Phase 2: Amplify Gen 2 Scaffold + Infrastructure** - Initialize new repo, scaffold Gen 2 backend, provision all AWS infrastructure
+- [x] **Phase 2: Amplify Gen 2 Scaffold + Infrastructure** - Initialize new repo, scaffold Gen 2 backend, provision all AWS infrastructure (completed 2026-03-27)
 - [ ] **Phase 3: Lambda Layer + Data Schema** - Upgrade shared Lambda layer to Node 20 and write Amplify Gen 2 TypeScript schema
 - [ ] **Phase 4: Training Plan Pipeline (Gating)** - Migrate the three AI pipeline Lambdas and notifications end-to-end
 - [ ] **Phase 5: Remaining Lambda Migration** - Migrate all 13 remaining in-scope Lambdas to Node 20 TypeScript
@@ -63,7 +63,7 @@ Plans:
 Plans:
 - [x] 02-01-PLAN.md — Vite + React-TS project scaffold + Amplify Gen 2 backend init + first sandbox deployment (INFRA-01, BRAND-01)
 - [x] 02-02-PLAN.md — CDK PickpacerInfraStack: SQS queues + DLQs + SNS topics + S3 buckets + EventBridge rule (INFRA-03, INFRA-04, INFRA-05)
-- [ ] 02-03-PLAN.md — Google OAuth + Amplify Hosting branch environments + final verification (AUTH-01, INFRA-02, BRAND-01)
+- [x] 02-03-PLAN.md — Google OAuth + Amplify Hosting branch environments + final verification (AUTH-01, INFRA-02, BRAND-01)
 **Rollback**: Delete the new repo and all CDK-created AWS resources; source app is untouched
 **UI hint**: yes
 
@@ -184,7 +184,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Pre-Planning Audits | 3/4 | In Progress|  |
-| 2. Amplify Gen 2 Scaffold + Infrastructure | 0/3 | Not started | - |
+| 2. Amplify Gen 2 Scaffold + Infrastructure | 3/3 | Complete   | 2026-03-27 |
 | 3. Lambda Layer + Data Schema | 0/TBD | Not started | - |
 | 4. Training Plan Pipeline (Gating) | 0/TBD | Not started | - |
 | 5. Remaining Lambda Migration | 0/TBD | Not started | - |

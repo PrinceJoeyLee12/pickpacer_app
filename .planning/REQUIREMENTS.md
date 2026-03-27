@@ -18,12 +18,12 @@
 
 ### Auth
 
-- [ ] **AUTH-01**: Cognito User Pool configured with **both** Google OAuth and email/password as identity providers — Google added as a social IDP via `externalProviders` in `defineAuth`, Google Client ID and Secret stored in AWS Secrets Manager, Hosted UI enabled and supports both providers, Cognito redirect URIs registered in Google Cloud Console
+- [x] **AUTH-01**: Cognito User Pool configured with **both** Google OAuth and email/password as identity providers — Google added as a social IDP via `externalProviders` in `defineAuth`, Google Client ID and Secret stored in AWS Secrets Manager, Hosted UI enabled and supports both providers, Cognito redirect URIs registered in Google Cloud Console
 
 ### Infrastructure
 
 - [x] **INFRA-01**: Amplify Gen 2 project initialized with `amplify/backend.ts` TypeScript CDK entry point and `amplify_outputs.json` generated
-- [ ] **INFRA-02**: Two environments configured: `dev` (develop branch) and `prod` (main branch) in `ap-southeast-1`
+- [x] **INFRA-02**: Two environments configured: `dev` (develop branch) and `prod` (main branch) in `ap-southeast-1`
 - [x] **INFRA-03**: All 8 SQS queues provisioned via CDK custom stack with DLQs: `pickpacer-aiBatch-{env}`, `pickpacer-notifications-{env}`, `pickpacer-paymentWebhook-{env}`, `pickpacer-paymentFail-{env}`, `pickpacer-paymentSuccess-{env}`, `pickpacer-trainingPlan-{env}`, `pickpacer-scheduledTasks-{env}`, `pickpacer-wearableSync-{env}` (5 migrated FIFO + 1 new FIFO + 2 new Standard, per AUDIT-03)
 - [x] **INFRA-04**: All 4 S3 buckets provisioned: `pickpacer-assets-{env}`, `pickpacer-training-plans-{env}` (SSE-KMS, versioned), `pickpacer-exports-{env}` (lifecycle policy), `pickpacer-lambda-artifacts-{env}` — all with no public access, CORS configured for web + Capacitor origins
 - [x] **INFRA-05**: EventBridge rule provisioned for `pickpacer-scheduledTasks-{env}` → `pickpacer-scheduledTasksRunner-{env}` Lambda
@@ -215,9 +215,9 @@
 | AUDIT-04 | Phase 1 | Complete |
 | AUDIT-05 | Phase 1 | Complete |
 | AUDIT-06 | Phase 1 | Complete |
-| AUTH-01 | Phase 2 | Pending |
+| AUTH-01 | Phase 2 | Complete |
 | INFRA-01 | Phase 2 | Complete |
-| INFRA-02 | Phase 2 | Pending |
+| INFRA-02 | Phase 2 | Complete |
 | INFRA-03 | Phase 2 | Complete |
 | INFRA-04 | Phase 2 | Complete |
 | INFRA-05 | Phase 2 | Complete |
