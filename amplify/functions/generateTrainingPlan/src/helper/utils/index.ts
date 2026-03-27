@@ -1,0 +1,1 @@
+export { getDynamoUserByEmail } from './getDynamoUserByEmail';
