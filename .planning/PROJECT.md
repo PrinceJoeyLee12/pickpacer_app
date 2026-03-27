@@ -21,6 +21,7 @@ A runner can generate an AI-powered training plan and view it on their calendar 
 - ✓ Promo codes — existing
 - ✓ Subscription management — existing
 - ✓ Bug reporting page — existing
+- ✓ Lambda layer: Node 24, sharp ^0.33.x, 4 helper modules (S3/DynamoDB/errorFactory/secretsCache), 18 passing tests (Phase 3)
 
 ### Active
 
