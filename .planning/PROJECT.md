@@ -2,7 +2,7 @@
 
 ## What This Is
 
-Pickpacer is an AI-powered training plan generator for runners. It migrates the existing `paxers_amplify_4` production app into a new repository with Amplify Gen 2, Node 20 Lambdas, a Capacitor mobile build, and a refreshed UI — preserving all business logic exactly. The app generates personalized weekly and season training plans via Amazon Bedrock, displays them on a custom calendar, and syncs with wearables (Garmin, COROS, Strava).
+Pickpacer is an AI-powered training plan generator for runners. It migrates the existing `paxers_amplify_4` production app into a new repository with Amplify Gen 2, Node 24 Lambdas, a Capacitor mobile build, and a refreshed UI — preserving all business logic exactly. The app generates personalized weekly and season training plans via Amazon Bedrock, displays them on a custom calendar, and syncs with wearables (Garmin, COROS, Strava).
 
 ## Core Value
 
@@ -26,7 +26,7 @@ A runner can generate an AI-powered training plan and view it on their calendar 
 
 - [ ] Migrate repo to `pickpacer` — Vite + React TS + Minimal UI Free TypeScript
 - [ ] Amplify Gen 2 setup: Auth, Data schema, Storage, two environments (dev/prod)
-- [ ] Lambda layer upgrade: audit all packages, replace deprecated/incompatible ones, Node 20
+- [ ] Lambda layer upgrade: audit all packages, replace deprecated/incompatible ones, Node 24
 - [ ] DynamoDB data migration: in-scope tables only, paginated scan → transform → batch write
 - [ ] Cognito user migration: export → reimport → force password reset → remap owner references
 - [ ] S3 asset migration: old bucket → `pickpacer-assets-{env}`, preserve per-user folder structure
@@ -35,7 +35,7 @@ A runner can generate an AI-powered training plan and view it on their calendar 
 - [ ] User profile page + calculator: full migration, zero logic changes
 - [ ] Bug reporting page: full migration as-is
 - [ ] Settings page: full migration
-- [ ] All 16 in-scope Lambdas migrated to Node 20 TypeScript with quality rules applied
+- [ ] All 16 in-scope Lambdas migrated to Node 24 TypeScript with quality rules applied
 - [ ] SQS/SNS architecture: all 6 flows documented and provisioned with DLQs
 - [ ] S3 buckets: 4 buckets provisioned, presigned-URL-only access, no public access
 - [ ] Wearable integrations migrated: Garmin + COROS + Strava, shared OAuth base in layer
@@ -63,7 +63,7 @@ A runner can generate an AI-powered training plan and view it on their calendar 
 
 **UI template:** `/home/lenovo/material-kit-react/` — Minimal UI Free TypeScript. Must study before designing any component.
 
-**Target runtime:** Node 20 for all Lambdas. Amazon Bedrock AI: primary `global.claude-sonnet-4-6`, fallback `global.claude-sonnet-4-5`. Region: `ap-southeast-1` (Singapore).
+**Target runtime:** Node 24 for all Lambdas. Amazon Bedrock AI: primary `global.claude-sonnet-4-6`, fallback `global.claude-sonnet-4-5`. Region: `ap-southeast-1` (Singapore).
 
 **Migration philosophy:** Business logic is frozen. The only permitted changes are: package/runtime upgrades, Amplify Gen 1 → Gen 2 patterns, UI layer enhancement, branding change `paxers` → `pickpacer`. If uncertain whether a simplification is safe, keep the original logic.
 
@@ -83,7 +83,7 @@ A runner can generate an AI-powered training plan and view it on their calendar 
 - **Solo**: One developer — phases must be sequenced to avoid blocking dependencies
 - **Live users**: 100–1,000 active users on production — data migration must be scripted, validated, and reversible; downtime window must be planned
 - **Logic freeze**: Zero business logic changes — if a change is needed for a technical reason, document it explicitly and confirm before implementing
-- **Node 20**: All Lambdas must run on Node 20 — verify every package in the layer is compatible before migration starts
+- **Node 24**: All Lambdas must run on Node 24 — verify every package in the layer is compatible before migration starts
 - **No public S3**: All file access via presigned URLs only — no exceptions
 - **Secrets**: Nothing hardcoded — all credentials go to AWS Secrets Manager or SSM before any Lambda is deployed
 - **Resources manual**: All AWS resources created manually (not via Amplify auto-provisioning) — document each before creating

@@ -14,9 +14,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [ ] **Phase 1: Pre-Planning Audits** - Produce audit documents covering backend and frontend before any code is written
 - [x] **Phase 2: Amplify Gen 2 Scaffold + Infrastructure** - Initialize new repo, scaffold Gen 2 backend, provision all AWS infrastructure (completed 2026-03-27)
-- [ ] **Phase 3: Lambda Layer + Data Schema** - Upgrade shared Lambda layer to Node 20 and write Amplify Gen 2 TypeScript schema
+- [ ] **Phase 3: Lambda Layer + Data Schema** - Upgrade shared Lambda layer to Node 24 and write Amplify Gen 2 TypeScript schema
 - [ ] **Phase 4: Training Plan Pipeline (Gating)** - Migrate the three AI pipeline Lambdas and notifications end-to-end
-- [ ] **Phase 5: Remaining Lambda Migration** - Migrate all 13 remaining in-scope Lambdas to Node 20 TypeScript
+- [ ] **Phase 5: Remaining Lambda Migration** - Migrate all 13 remaining in-scope Lambdas to Node 24 TypeScript
 - [ ] **Phase 6: Data Migration** - Migrate Cognito users, DynamoDB tables, and S3 assets to the new stack
 - [ ] **Phase 7: Frontend — Calendar + Profile Pages** - Migrate the custom calendar, training plan modals, and all profile/settings pages
 - [ ] **Phase 8: Integrations — Garmin + Payments** - Migrate Garmin OAuth/sync and PayMongo payment/subscription flows
@@ -30,7 +30,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Depends on**: Nothing (first phase)
 **Requirements**: AUDIT-01, AUDIT-02, AUDIT-03, AUDIT-04, AUDIT-05, AUDIT-06
 **Success Criteria** (what must be TRUE):
-  1. A package compatibility table exists covering every package in the Lambda layer, with Node 20 status, deprecation flag, and replacement noted where needed
+  1. A package compatibility table exists covering every package in the Lambda layer, with Node 24 status, deprecation flag, and replacement noted where needed
   2. Every custom backend resource in `/amplify/backend/` is documented with its purpose, in/out-of-scope status, and Gen 2 equivalent approach
   3. Every SQS queue and SNS topic is inventoried with name, purpose, producers, consumers, DLQ config, and retention period
   4. Every model in `schema.graphql` is classified RETAIN/REMOVE/FLAG with downstream relation impact documented
@@ -68,7 +68,7 @@ Plans:
 **UI hint**: yes
 
 ### Phase 3: Lambda Layer + Data Schema
-**Goal**: The shared Lambda layer runs on Node 20 and all in-scope data models are defined in the Gen 2 TypeScript schema — every subsequent Lambda can attach the layer and every AppSync query has a valid schema to resolve against
+**Goal**: The shared Lambda layer runs on Node 24 and all in-scope data models are defined in the Gen 2 TypeScript schema — every subsequent Lambda can attach the layer and every AppSync query has a valid schema to resolve against
 **Depends on**: Phase 2
 **Requirements**: LAYER-01, LAYER-02, LAYER-03, LAYER-04, LAYER-05, SCHEMA-01, SCHEMA-02, SCHEMA-03, SCHEMA-04, SCHEMA-05, SCHEMA-06
 **Success Criteria** (what must be TRUE):
@@ -77,7 +77,10 @@ Plans:
   3. All RETAIN models from the schema audit appear in the Gen 2 TypeScript schema with owner-based and group-based authorization rules applied
   4. All REMOVE models (events, organizations, registration, race bibs) are absent from the Gen 2 schema
   5. AppSync JS resolvers (`request()`/`response()` pattern) replace all Gen 1 VTL pipeline functions for in-scope models
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 03-01-PLAN.md — Lambda layer: Node 24 runtime, sharp upgrade, shared helpers (S3, DynamoDB, error factory, secrets cache), unit tests (LAYER-01 through LAYER-05)
+- [ ] 03-02-PLAN.md — Amplify Gen 2 TypeScript schema: 36 RETAIN models, owner-based auth, group-based auth, JS resolver audit, deploy to sandbox (SCHEMA-01 through SCHEMA-06)
 **Rollback**: Delete the layer version; revert `amplify/data/resource.ts` to previous commit; sandbox re-deploys the old schema
 
 ### Phase 4: Training Plan Pipeline (Gating)
@@ -95,7 +98,7 @@ Plans:
 **Rollback**: Roll back all three Lambda deployments to their prior versions; the frontend can still call the old flow in paxers_amplify_4 until cutover
 
 ### Phase 5: Remaining Lambda Migration
-**Goal**: All 13 remaining in-scope Lambdas are running on Node 20 TypeScript with AWS SDK v3, attached to the shared layer, and deployed to the dev environment — no Lambda in scope is left on Node 14/16 or AWS SDK v2
+**Goal**: All 13 remaining in-scope Lambdas are running on Node 24 TypeScript with AWS SDK v3, attached to the shared layer, and deployed to the dev environment — no Lambda in scope is left on Node 14/16 or AWS SDK v2
 **Depends on**: Phase 3 (layer must exist), Phase 4 (gating pipeline verified first)
 **Requirements**: LAMBDA-01, LAMBDA-02, LAMBDA-03, LAMBDA-04, LAMBDA-05, LAMBDA-06, LAMBDA-07, LAMBDA-08, LAMBDA-09, LAMBDA-10, LAMBDA-11, LAMBDA-12, LAMBDA-13, LAMBDA-14
 **Success Criteria** (what must be TRUE):
@@ -185,7 +188,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 |-------|----------------|--------|-----------|
 | 1. Pre-Planning Audits | 3/4 | In Progress|  |
 | 2. Amplify Gen 2 Scaffold + Infrastructure | 3/3 | Complete   | 2026-03-27 |
-| 3. Lambda Layer + Data Schema | 0/TBD | Not started | - |
+| 3. Lambda Layer + Data Schema | 0/2 | Not started | - |
 | 4. Training Plan Pipeline (Gating) | 0/TBD | Not started | - |
 | 5. Remaining Lambda Migration | 0/TBD | Not started | - |
 | 6. Data Migration | 0/TBD | Not started | - |

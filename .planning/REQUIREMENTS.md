@@ -9,7 +9,7 @@
 
 ### Audits (Pre-Code Deliverables)
 
-- [x] **AUDIT-01**: Lambda layer package audit table produced — every package in `paxersamplify4generalLambdaLayer/lib/nodejs/package.json` assessed for Node 20 compatibility, deprecation status, and replacement where needed
+- [x] **AUDIT-01**: Lambda layer package audit table produced — every package in `paxersamplify4generalLambdaLayer/lib/nodejs/package.json` assessed for Node 24 compatibility, deprecation status, and replacement where needed
 - [x] **AUDIT-02**: Custom services audit produced — every item under `/amplify/backend/` documented (VTL resolvers, CloudFormation stacks, AppSync pipeline functions, EventBridge rules, Cognito triggers) with purpose, in/out-of-scope status, and Gen 2 equivalent approach
 - [x] **AUDIT-03**: SQS/SNS inventory produced — every queue and topic documented with name, purpose, producers, consumers, DLQ config, retention
 - [x] **AUDIT-04**: Schema model status table produced — every model in `schema.graphql` classified as RETAIN/REMOVE/FLAG with relation impact documented
@@ -48,29 +48,29 @@
 
 ### Training Plan Pipeline (Gating Feature)
 
-- [ ] **PIPELINE-01**: `pickpacer-generateTrainingPlan-{env}` Lambda migrated to Node 20 TypeScript — reads prompt construction logic line-by-line from source, zero business logic changes, sends SQS message to `pickpacer-trainingPlan-{env}`
+- [ ] **PIPELINE-01**: `pickpacer-generateTrainingPlan-{env}` Lambda migrated to Node 24 TypeScript — reads prompt construction logic line-by-line from source, zero business logic changes, sends SQS message to `pickpacer-trainingPlan-{env}`
 - [ ] **PIPELINE-02**: Lambda distinguishes season plan (from `GenerateWeekPlanModal`) vs week plan (from `NextWeekPlanModal`) and builds the correct prompt — prompt construction logic is final and frozen
-- [ ] **PIPELINE-03**: `pickpacer-aiProcessorHandler-{env}` Lambda migrated to Node 20 TypeScript — receives SQS message, calls Amazon Bedrock (`global.anthropic.claude-sonnet-4-6`, fallback `global.anthropic.claude-sonnet-4-5-20250929-v1:0`) with `max_tokens` explicitly set, parses response, writes to DynamoDB, zero logic changes
+- [ ] **PIPELINE-03**: `pickpacer-aiProcessorHandler-{env}` Lambda migrated to Node 24 TypeScript — receives SQS message, calls Amazon Bedrock (`global.anthropic.claude-sonnet-4-6`, fallback `global.anthropic.claude-sonnet-4-5-20250929-v1:0`) with `max_tokens` explicitly set, parses response, writes to DynamoDB, zero logic changes
 - [ ] **PIPELINE-04**: Bedrock integration handles `ThrottlingException` with exponential backoff, model timeout → queue for retry, explicit fallback chain documented
-- [ ] **PIPELINE-05**: `pickpacer-aiBatchResultProcessor-{env}` Lambda migrated to Node 20 TypeScript — creates master activities (locked, `isPartOfTrainingPlan=true`) and slave activities (editable, `isPartOfTrainingPlan=false`, `plannedSourceActivityId=masterActivityId`), sends SMS + email + push notifications on completion, zero logic changes
+- [ ] **PIPELINE-05**: `pickpacer-aiBatchResultProcessor-{env}` Lambda migrated to Node 24 TypeScript — creates master activities (locked, `isPartOfTrainingPlan=true`) and slave activities (editable, `isPartOfTrainingPlan=false`, `plannedSourceActivityId=masterActivityId`), sends SMS + email + push notifications on completion, zero logic changes
 - [ ] **PIPELINE-06**: Season plan recursion implemented: `aiBatchResultProcessor` calls `generateTrainingPlan` again for next week, `RecursiveLoop: Allow` set in CDK, 3-layer circuit breaker implemented (season-end check, generation depth counter in SQS message, DynamoDB idempotency guard)
 - [ ] **PIPELINE-07**: End-to-end flow verified: user triggers plan generation → Lambda → SQS → Bedrock → DynamoDB → calendar shows master + slave activities → notification received
 
 ### Lambda Migration (Remaining In-Scope)
 
-- [ ] **LAMBDA-01**: `pickpacer-activityResolver-{env}` migrated to Node 20 TypeScript — all `require('aws-sdk')` replaced with SDK v3 modular imports, quality rules applied (error handling, DynamoDB safety, auth from JWT claims only)
+- [ ] **LAMBDA-01**: `pickpacer-activityResolver-{env}` migrated to Node 24 TypeScript — all `require('aws-sdk')` replaced with SDK v3 modular imports, quality rules applied (error handling, DynamoDB safety, auth from JWT claims only)
 - [ ] **LAMBDA-02**: `pickpacer-emailProcessor-{env}` migrated — SES SDK v3, structured error responses, no hardcoded credentials
-- [ ] **LAMBDA-03**: `pickpacer-garminAuthResolver-{env}` migrated — `@flow-js/garmin-connect` package retained, OAuth 1 pattern preserved as-is (note: retires 12/31/2026, flagged for next milestone), Node 20 compatible
-- [ ] **LAMBDA-04**: `pickpacer-garminSyncResolver-{env}` migrated — activity sync idempotency (check for existing activity before writing), SQS-backed async via `pickpacer-wearableSync-{env}`, Node 20
+- [ ] **LAMBDA-03**: `pickpacer-garminAuthResolver-{env}` migrated — `@flow-js/garmin-connect` package retained, OAuth 1 pattern preserved as-is (note: retires 12/31/2026, flagged for next milestone), Node 24 compatible
+- [ ] **LAMBDA-04**: `pickpacer-garminSyncResolver-{env}` migrated — activity sync idempotency (check for existing activity before writing), SQS-backed async via `pickpacer-wearableSync-{env}`, Node 24
 - [ ] **LAMBDA-05**: `pickpacer-paymentFailHook-{env}` migrated — PayMongo webhook signature validation added if missing, idempotency key handling, respond 200 immediately + process async
 - [ ] **LAMBDA-06**: `pickpacer-paymentHooksProcessor-{env}` migrated — PayMongo `Paymongo-Signature` header validated on every request, unsigned payloads rejected + logged, SQS-backed processing
 - [ ] **LAMBDA-07**: `pickpacer-paymentSuccessHook-{env}` migrated — same payment security rules as above
-- [ ] **LAMBDA-08**: `pickpacer-processSendingSMS-{env}` migrated — SNS SDK v3, Node 20 compatible
-- [ ] **LAMBDA-09**: `pickpacer-processSubscription-{env}` migrated — subscription logic preserved exactly, Node 20
-- [ ] **LAMBDA-10**: `pickpacer-promoCodeResolver-{env}` migrated — promo code validation preserved, Node 20
+- [ ] **LAMBDA-08**: `pickpacer-processSendingSMS-{env}` migrated — SNS SDK v3, Node 24 compatible
+- [ ] **LAMBDA-09**: `pickpacer-processSubscription-{env}` migrated — subscription logic preserved exactly, Node 24
+- [ ] **LAMBDA-10**: `pickpacer-promoCodeResolver-{env}` migrated — promo code validation preserved, Node 24
 - [ ] **LAMBDA-11**: `pickpacer-s3Trigger-{env}` migrated — S3 SDK v3, presigned URL pattern, no base64 between Lambda and client
-- [ ] **LAMBDA-12**: `pickpacer-scheduledTasksRunner-{env}` migrated — EventBridge triggered, Node 20
-- [ ] **LAMBDA-13**: `pickpacer-userFunction-{env}` migrated — Cognito JWT identity derivation (never trust userId from request body), Node 20
+- [ ] **LAMBDA-12**: `pickpacer-scheduledTasksRunner-{env}` migrated — EventBridge triggered, Node 24
+- [ ] **LAMBDA-13**: `pickpacer-userFunction-{env}` migrated — Cognito JWT identity derivation (never trust userId from request body), Node 24
 - [ ] **LAMBDA-14**: All 16 Lambda names use convention `pickpacer-{functionName}-{env}`, all reference `pickpacer-generalLayer-{env}`, all hardcoded credentials removed and moved to AWS Secrets Manager / SSM
 
 ### Data Migration
