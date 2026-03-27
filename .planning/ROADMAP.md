@@ -59,7 +59,11 @@ Plans:
   4. All four S3 buckets exist with no public access and CORS configured — no object is accessible via direct URL
   5. All `paxers` references are absent from the new repo — Lambda names, bucket names, queue names, env vars, and UI labels all use `pickpacer`
   6. Cognito User Pool supports both Google OAuth and email/password sign-in — Google Client ID and Secret are stored in AWS Secrets Manager, Hosted UI enabled
-**Plans**: TBD
+**Plans**: 3 plans
+Plans:
+- [ ] 02-01-PLAN.md — Vite + React-TS project scaffold + Amplify Gen 2 backend init + first sandbox deployment (INFRA-01, BRAND-01)
+- [ ] 02-02-PLAN.md — CDK PickpacerInfraStack: SQS queues + DLQs + SNS topics + S3 buckets + EventBridge rule (INFRA-03, INFRA-04, INFRA-05, INFRA-06)
+- [ ] 02-03-PLAN.md — Google OAuth + Amplify Hosting branch environments + final verification (AUTH-01, INFRA-02, BRAND-01)
 **Rollback**: Delete the new repo and all CDK-created AWS resources; source app is untouched
 **UI hint**: yes
 
@@ -180,7 +184,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Pre-Planning Audits | 3/4 | In Progress|  |
-| 2. Amplify Gen 2 Scaffold + Infrastructure | 0/TBD | Not started | - |
+| 2. Amplify Gen 2 Scaffold + Infrastructure | 0/3 | Not started | - |
 | 3. Lambda Layer + Data Schema | 0/TBD | Not started | - |
 | 4. Training Plan Pipeline (Gating) | 0/TBD | Not started | - |
 | 5. Remaining Lambda Migration | 0/TBD | Not started | - |
