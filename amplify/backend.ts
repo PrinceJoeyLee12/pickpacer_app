@@ -5,6 +5,7 @@ import * as sqs from 'aws-cdk-lib/aws-sqs';
 import * as sns from 'aws-cdk-lib/aws-sns';
 import * as s3 from 'aws-cdk-lib/aws-s3';
 import * as events from 'aws-cdk-lib/aws-events';
+import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as cdk from 'aws-cdk-lib';
 
 const backend = defineBackend({ auth, data });
@@ -273,6 +274,17 @@ const scheduledTasksRule = new events.Rule(infraStack, 'ScheduledTasksRule', {
 // NOTE: No targets added — target Lambda is defined in Phase 4/5
 
 // =============================================================================
+// TASK 4: Lambda Layer (LAYER-01, LAYER-04 — D-19: layer in PickpacerInfraStack)
+// Node 24 runtime, sharp ^0.33.x rebuilt for 24.x, all baseline packages retained
+// =============================================================================
+const generalLayer = new lambda.LayerVersion(infraStack, 'GeneralLayer', {
+  layerVersionName: `pickpacer-generalLayer-${env}`,
+  description: 'Shared Lambda layer for Pickpacer — Node 24, sharp 0.33.x, all baseline packages',
+  code: lambda.Code.fromAsset('amplify/layer'),
+  compatibleRuntimes: [lambda.Runtime.NODE_24_X],
+});
+
+// =============================================================================
 // CDK Outputs via backend.addOutput (for downstream Lambda phases)
 // =============================================================================
 backend.addOutput({
@@ -303,5 +315,7 @@ backend.addOutput({
     trainingPlansBucketName: trainingPlansBucket.bucketName,
     exportsBucketName: exportsBucket.bucketName,
     lambdaArtifactsBucketName: lambdaArtifactsBucket.bucketName,
+    // Lambda Layer ARN
+    generalLayerArn: generalLayer.layerVersionArn,
   },
 });
