@@ -39,12 +39,12 @@
 
 ### Data Schema & Auth
 
-- [ ] **SCHEMA-01**: Amplify Gen 2 TypeScript schema (`a.schema({...})`) written for all RETAIN models from `schema.graphql` — this is a full rewrite, not a port of the Gen 1 SDL
-- [ ] **SCHEMA-02**: Owner-based authorization rules applied to all user-owned models (activities, training plans, profiles)
-- [ ] **SCHEMA-03**: Group-based authorization rules applied where admin access is needed
+- [x] **SCHEMA-01**: Amplify Gen 2 TypeScript schema (`a.schema({...})`) written for all RETAIN models from `schema.graphql` — this is a full rewrite, not a port of the Gen 1 SDL
+- [x] **SCHEMA-02**: Owner-based authorization rules applied to all user-owned models (activities, training plans, profiles)
+- [x] **SCHEMA-03**: Group-based authorization rules applied where admin access is needed
 - [ ] **SCHEMA-04**: Cognito User Pool configured: strong password policy, email verification, optional MFA, custom attributes preserved from Gen 1 pool
-- [ ] **SCHEMA-05**: AppSync JS resolvers written (`request()`/`response()` pattern) to replace all Gen 1 VTL pipeline functions for in-scope models
-- [ ] **SCHEMA-06**: All REMOVE models from schema audit excluded from Gen 2 schema (events, organizations, registration, race bibs)
+- [x] **SCHEMA-05**: AppSync JS resolvers written (`request()`/`response()` pattern) to replace all Gen 1 VTL pipeline functions for in-scope models
+- [x] **SCHEMA-06**: All REMOVE models from schema audit excluded from Gen 2 schema (events, organizations, registration, race bibs)
 
 ### Training Plan Pipeline (Gating Feature)
 
@@ -228,12 +228,12 @@
 | LAYER-03 | Phase 3 | Pending |
 | LAYER-04 | Phase 3 | Pending |
 | LAYER-05 | Phase 3 | Pending |
-| SCHEMA-01 | Phase 3 | Pending |
-| SCHEMA-02 | Phase 3 | Pending |
-| SCHEMA-03 | Phase 3 | Pending |
+| SCHEMA-01 | Phase 3 | Complete |
+| SCHEMA-02 | Phase 3 | Complete |
+| SCHEMA-03 | Phase 3 | Complete |
 | SCHEMA-04 | Phase 3 | Pending |
-| SCHEMA-05 | Phase 3 | Pending |
-| SCHEMA-06 | Phase 3 | Pending |
+| SCHEMA-05 | Phase 3 | Complete |
+| SCHEMA-06 | Phase 3 | Complete |
 | PIPELINE-01 | Phase 4 | Pending |
 | PIPELINE-02 | Phase 4 | Pending |
 | PIPELINE-03 | Phase 4 | Pending |

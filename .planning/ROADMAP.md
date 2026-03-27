@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [ ] **Phase 1: Pre-Planning Audits** - Produce audit documents covering backend and frontend before any code is written
 - [x] **Phase 2: Amplify Gen 2 Scaffold + Infrastructure** - Initialize new repo, scaffold Gen 2 backend, provision all AWS infrastructure (completed 2026-03-27)
-- [ ] **Phase 3: Lambda Layer + Data Schema** - Upgrade shared Lambda layer to Node 24 and write Amplify Gen 2 TypeScript schema
+- [x] **Phase 3: Lambda Layer + Data Schema** - Upgrade shared Lambda layer to Node 24 and write Amplify Gen 2 TypeScript schema (completed 2026-03-27)
 - [ ] **Phase 4: Training Plan Pipeline (Gating)** - Migrate the three AI pipeline Lambdas and notifications end-to-end
 - [ ] **Phase 5: Remaining Lambda Migration** - Migrate all 13 remaining in-scope Lambdas to Node 24 TypeScript
 - [ ] **Phase 6: Data Migration** - Migrate Cognito users, DynamoDB tables, and S3 assets to the new stack
@@ -79,8 +79,8 @@ Plans:
   5. AppSync JS resolvers (`request()`/`response()` pattern) replace all Gen 1 VTL pipeline functions for in-scope models
 **Plans**: 2 plans
 Plans:
-- [ ] 03-01-PLAN.md — Lambda layer: Node 24 runtime, sharp upgrade, shared helpers (S3, DynamoDB, error factory, secrets cache), unit tests (LAYER-01 through LAYER-05)
-- [ ] 03-02-PLAN.md — Amplify Gen 2 TypeScript schema: 36 RETAIN models, owner-based auth, group-based auth, JS resolver audit, deploy to sandbox (SCHEMA-01 through SCHEMA-06)
+- [x] 03-01-PLAN.md — Lambda layer: Node 24 runtime, sharp upgrade, shared helpers (S3, DynamoDB, error factory, secrets cache), unit tests (LAYER-01 through LAYER-05)
+- [x] 03-02-PLAN.md — Amplify Gen 2 TypeScript schema: 36 RETAIN models, owner-based auth, group-based auth, JS resolver audit, deploy to sandbox (SCHEMA-01 through SCHEMA-06)
 **Rollback**: Delete the layer version; revert `amplify/data/resource.ts` to previous commit; sandbox re-deploys the old schema
 
 ### Phase 4: Training Plan Pipeline (Gating)
@@ -188,7 +188,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 |-------|----------------|--------|-----------|
 | 1. Pre-Planning Audits | 3/4 | In Progress|  |
 | 2. Amplify Gen 2 Scaffold + Infrastructure | 3/3 | Complete   | 2026-03-27 |
-| 3. Lambda Layer + Data Schema | 0/2 | Not started | - |
+| 3. Lambda Layer + Data Schema | 2/2 | Complete   | 2026-03-27 |
 | 4. Training Plan Pipeline (Gating) | 0/TBD | Not started | - |
 | 5. Remaining Lambda Migration | 0/TBD | Not started | - |
 | 6. Data Migration | 0/TBD | Not started | - |
