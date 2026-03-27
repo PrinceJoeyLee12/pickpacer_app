@@ -48,12 +48,12 @@
 
 ### Training Plan Pipeline (Gating Feature)
 
-- [ ] **PIPELINE-01**: `pickpacer-generateTrainingPlan-{env}` Lambda migrated to Node 24 TypeScript — reads prompt construction logic line-by-line from source, zero business logic changes, sends SQS message to `pickpacer-trainingPlan-{env}`
+- [x] **PIPELINE-01**: `pickpacer-generateTrainingPlan-{env}` Lambda migrated to Node 24 TypeScript — reads prompt construction logic line-by-line from source, zero business logic changes, sends SQS message to `pickpacer-trainingPlan-{env}`
 - [ ] **PIPELINE-02**: Lambda distinguishes season plan (from `GenerateWeekPlanModal`) vs week plan (from `NextWeekPlanModal`) and builds the correct prompt — prompt construction logic is final and frozen
-- [ ] **PIPELINE-03**: `pickpacer-aiProcessorHandler-{env}` Lambda migrated to Node 24 TypeScript — receives SQS message, calls Amazon Bedrock (`global.anthropic.claude-sonnet-4-6`, fallback `global.anthropic.claude-sonnet-4-5-20250929-v1:0`) with `max_tokens` explicitly set, parses response, writes to DynamoDB, zero logic changes
+- [x] **PIPELINE-03**: `pickpacer-aiProcessorHandler-{env}` Lambda migrated to Node 24 TypeScript — receives SQS message, calls Amazon Bedrock (`global.anthropic.claude-sonnet-4-6`, fallback `global.anthropic.claude-sonnet-4-5-20250929-v1:0`) with `max_tokens` explicitly set, parses response, writes to DynamoDB, zero logic changes
 - [ ] **PIPELINE-04**: Bedrock integration handles `ThrottlingException` with exponential backoff, model timeout → queue for retry, explicit fallback chain documented
-- [ ] **PIPELINE-05**: `pickpacer-aiBatchResultProcessor-{env}` Lambda migrated to Node 24 TypeScript — creates master activities (locked, `isPartOfTrainingPlan=true`) and slave activities (editable, `isPartOfTrainingPlan=false`, `plannedSourceActivityId=masterActivityId`), sends SMS + email + push notifications on completion, zero logic changes
-- [ ] **PIPELINE-06**: Season plan recursion implemented: `aiBatchResultProcessor` calls `generateTrainingPlan` again for next week, `RecursiveLoop: Allow` set in CDK, 3-layer circuit breaker implemented (season-end check, generation depth counter in SQS message, DynamoDB idempotency guard)
+- [x] **PIPELINE-05**: `pickpacer-aiBatchResultProcessor-{env}` Lambda migrated to Node 24 TypeScript — creates master activities (locked, `isPartOfTrainingPlan=true`) and slave activities (editable, `isPartOfTrainingPlan=false`, `plannedSourceActivityId=masterActivityId`), sends SMS + email + push notifications on completion, zero logic changes
+- [x] **PIPELINE-06**: Season plan recursion implemented: `aiBatchResultProcessor` calls `generateTrainingPlan` again for next week, `RecursiveLoop: Allow` set in CDK, 3-layer circuit breaker implemented (season-end check, generation depth counter in SQS message, DynamoDB idempotency guard)
 - [ ] **PIPELINE-07**: End-to-end flow verified: user triggers plan generation → Lambda → SQS → Bedrock → DynamoDB → calendar shows master + slave activities → notification received
 
 ### Lambda Migration (Remaining In-Scope)
@@ -117,9 +117,9 @@
 
 ### Notifications
 
-- [ ] **NOTIF-01**: SMS notifications sent via `pickpacer-processSendingSMS-{env}` after plan generation completes (same trigger as source app)
-- [ ] **NOTIF-02**: Email notifications sent via SES + `pickpacer-emailProcessor-{env}` after plan generation completes
-- [ ] **NOTIF-03**: Capacitor push notifications sent on mobile after plan generation completes — same trigger as SMS/email
+- [x] **NOTIF-01**: SMS notifications sent via `pickpacer-processSendingSMS-{env}` after plan generation completes (same trigger as source app)
+- [x] **NOTIF-02**: Email notifications sent via SES + `pickpacer-emailProcessor-{env}` after plan generation completes
+- [x] **NOTIF-03**: Capacitor push notifications sent on mobile after plan generation completes — same trigger as SMS/email
 
 ### Mobile (Capacitor)
 
@@ -234,16 +234,16 @@
 | SCHEMA-04 | Phase 3 | Pending |
 | SCHEMA-05 | Phase 3 | Complete |
 | SCHEMA-06 | Phase 3 | Complete |
-| PIPELINE-01 | Phase 4 | Pending |
+| PIPELINE-01 | Phase 4 | Complete |
 | PIPELINE-02 | Phase 4 | Pending |
-| PIPELINE-03 | Phase 4 | Pending |
+| PIPELINE-03 | Phase 4 | Complete |
 | PIPELINE-04 | Phase 4 | Pending |
-| PIPELINE-05 | Phase 4 | Pending |
-| PIPELINE-06 | Phase 4 | Pending |
+| PIPELINE-05 | Phase 4 | Complete |
+| PIPELINE-06 | Phase 4 | Complete |
 | PIPELINE-07 | Phase 4 | Pending |
-| NOTIF-01 | Phase 4 | Pending |
-| NOTIF-02 | Phase 4 | Pending |
-| NOTIF-03 | Phase 4 | Pending |
+| NOTIF-01 | Phase 4 | Complete |
+| NOTIF-02 | Phase 4 | Complete |
+| NOTIF-03 | Phase 4 | Complete |
 | LAMBDA-01 | Phase 5 | Pending |
 | LAMBDA-02 | Phase 5 | Pending |
 | LAMBDA-03 | Phase 5 | Pending |
