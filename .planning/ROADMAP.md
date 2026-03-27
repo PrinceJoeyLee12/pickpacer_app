@@ -96,7 +96,7 @@ Plans:
   6. Bedrock service quota increase has been requested at least 24 hours before any production Bedrock call
 **Plans**: 3 plans
 Plans:
-- [ ] 04-01-PLAN.md -- AI pipeline Lambdas: generateTrainingPlan + aiProcessorHandler + aiBatchResultProcessor (PIPELINE-01 through PIPELINE-06)
+- [x] 04-01-PLAN.md -- AI pipeline Lambdas: generateTrainingPlan + aiProcessorHandler + aiBatchResultProcessor (PIPELINE-01 through PIPELINE-04)
 - [x] 04-02-PLAN.md -- Notification Lambdas: processSendingSMS + emailProcessorFunction (NOTIF-01, NOTIF-02)
 - [x] 04-03-PLAN.md -- CDK event source wiring: SQS EventSourceMappings + SNS subscriptions (all 5 Lambdas)
 **Rollback**: Roll back all three Lambda deployments to their prior versions; the frontend can still call the old flow in paxers_amplify_4 until cutover
@@ -190,10 +190,10 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 →
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Pre-Planning Audits | 3/4 | In Progress|  |
+| 1. Pre-Planning Audits | 3/4 | In Progress |  |
 | 2. Amplify Gen 2 Scaffold + Infrastructure | 3/3 | Complete   | 2026-03-27 |
 | 3. Lambda Layer + Data Schema | 2/2 | Complete   | 2026-03-27 |
-| 4. Training Plan Pipeline (Gating) | 0/3 | Ready to plan | - |
+| 4. Training Plan Pipeline (Gating) | 3/3 | Complete | 2026-03-27 |
 | 5. Remaining Lambda Migration | 0/TBD | Not started | - |
 | 6. Data Migration | 0/TBD | Not started | - |
 | 7. Frontend — Calendar + Profile Pages | 0/TBD | Not started | - |
