@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-03-27T07:39:49.396Z",
+  "phase": "04",
+  "phase_name": "training-plan-pipeline-gating",
+  "phase_dir": ".planning/phases/04-training-plan-pipeline-gating",
+  "plan": null,
+  "task": null,
+  "total_tasks": null,
+  "status": "paused",
+  "completed_tasks": [],
+  "remaining_tasks": [
+    {"id": 1, "name": "04-01: Migrate 3 AI pipeline Lambdas", "status": "not_started"},
+    {"id": 2, "name": "04-02: Migrate notification Lambdas", "status": "not_started"},
+    {"id": 3, "name": "04-03: CDK event source wiring", "status": "not_started"}
+  ],
+  "blockers": [
+    {
+      "description": "Plan verification (gsd-plan-checker) was interrupted before running",
+      "type": "workflow",
+      "workaround": "Run /gsd:execute-phase 4 after resuming to verify and execute plans"
+    }
+  ],
+  "human_actions_pending": [
+    {
+      "action": "Verify Bedrock global inference profile ARN via AWS CLI",
+      "context": "aws bedrock get-inference-profile --region ap-southeast-1 --profile-id global.anthropic.claude-sonnet-4-6 — ARN may not exist in ap-southeast-1",
+      "blocking": true
+    },
+    {
+      "action": "Create Movider API key in AWS Secrets Manager",
+      "context": "SMS notifications via processSendingSMS require pickpacer/moviders/api-key secret",
+      "blocking": true
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "3 plans created: 04-01 (3 Lambda migrations), 04-02 (notification Lambdas), 04-03 (CDK wiring)",
+      "rationale": "Wave structure: all independent, single wave",
+      "phase": "04"
+    },
+    {
+      "decision": "CDK EventSourceMapping in backend.ts for SQS triggers — defineFunction does not expose event source config",
+      "rationale": "Amplify Gen 2 limitation confirmed by research",
+      "phase": "04"
+    },
+    {
+      "decision": "AppSync authMode: 'iam' for Lambda -> AppSync mutations",
+      "rationale": "Lambda has IAM execution role, not Cognito user pool",
+      "phase": "04"
+    },
+    {
+      "decision": "Season plan recursion: 3-layer circuit breaker (race-date, generationWeekCount, DynamoDB idempotency)",
+      "rationale": "Per PIPELINE-06 requirements and source code analysis",
+      "phase": "04"
+    },
+    {
+      "decision": "Bedrock fallback: global.anthropic.claude-sonnet-4-6 -> global.anthropic.claude-sonnet-4.5-20250929-v1:0",
+      "rationale": "Per CLAUDE.md model IDs",
+      "phase": "04"
+    }
+  ],
+  "uncommitted_files": [],
+  "next_action": "Run /gsd:execute-phase 4 --auto to verify plans with gsd-plan-checker then execute all 3 plans",
+  "context_notes": "Phase 4 planning complete. 3 plans created covering 5 Lambda migrations (generateTrainingPlan, aiProcessorHandler, aiBatchResultProcessor, processSendingSMS, emailProcessorFunction) + CDK event source wiring. Plans are ready for execution. Was about to run plan-checker when user paused. Phase 3 (layer + schema) was completed and verified before starting Phase 4."
+}
