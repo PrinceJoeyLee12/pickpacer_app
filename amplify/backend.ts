@@ -319,3 +319,48 @@ backend.addOutput({
     generalLayerArn: generalLayer.layerVersionArn,
   },
 });
+
+// =============================================================================
+// PHASE 4: CDK Event Source Wiring for AI Pipeline Lambdas
+// =============================================================================
+
+// Get Lambda CDK objects for event source wiring
+// Note: defineFunction creates CDK lambda.Function objects accessible via backend.resources.lambda.get()
+const aiProcessorFn = backend.resources.lambda.get('aiProcessorHandler');
+const aiBatchResultProcessorFn = backend.resources.lambda.get('aiBatchResultProcessor');
+const processSendingSMSFn = backend.resources.lambda.get('processSendingSMS');
+const emailProcessorFunctionFn = backend.resources.lambda.get('emailProcessorFunction');
+
+// SQS EventSourceMapping: aiProcessorHandler -> pickpacer-trainingPlan-{env}
+// batchSize=1 for FIFO (per-user ordering per D-09)
+new lambda.EventSourceMapping(infraStack, 'AiProcessorHandlerSqsTrigger', {
+  target: aiProcessorFn,
+  batchSize: 1,
+  eventSourceArn: trainingPlanQueue.queueArn,
+  reportBatchItemFailures: true, // Enable partial batch failure reporting
+});
+
+// SQS EventSourceMapping: aiBatchResultProcessor -> pickpacer-aiBatch-{env}
+// batchSize=1 for FIFO
+new lambda.EventSourceMapping(infraStack, 'AiBatchResultProcessorSqsTrigger', {
+  target: aiBatchResultProcessorFn,
+  batchSize: 1,
+  eventSourceArn: aiBatchQueue.queueArn,
+  reportBatchItemFailures: true,
+});
+
+// SNS subscriptions: processSendingSMS -> pickpacer-smsNotification-{env}
+new sns.Subscription(infraStack, 'SmsNotificationSubscription', {
+  topic: sns.Topic.fromTopicArn(infraStack, 'SmsTopic',
+    backend.outputs.custom.smsNotificationTopicArn),
+  endpoint: processSendingSMSFn.functionArn,
+  protocol: sns.SubscriptionProtocol.LAMBDA,
+});
+
+// SNS subscriptions: emailProcessorFunction -> pickpacer-emailNotification-{env}
+new sns.Subscription(infraStack, 'EmailNotificationSubscription', {
+  topic: sns.Topic.fromTopicArn(infraStack, 'EmailTopic',
+    backend.outputs.custom.emailNotificationTopicArn),
+  endpoint: emailProcessorFunctionFn.functionArn,
+  protocol: sns.SubscriptionProtocol.LAMBDA,
+});
